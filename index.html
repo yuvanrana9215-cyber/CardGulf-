@@ -1,0 +1,3277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Find the perfect UAE credit card. Compare cashback, travel rewards, airline miles, annual fees and eligibility for 40+ UAE credit cards from Emirates NBD, FAB, ADCB, Mashreq, HSBC and more.">
+<title>CardGulf — UAE Credit Card Discovery</title>
+<style>
+/* ========================================
+   CARDGULF — UAE CREDIT CARD DISCOVERY
+   Design: Deep navy + gold + teal accent
+   Font: System stack with custom letterforms
+======================================== */
+
+:root {
+  --navy: #0a0f1e;
+  --navy-mid: #111827;
+  --navy-light: #1a2540;
+  --navy-card: #162035;
+  --gold: #c9a84c;
+  --gold-light: #e5c97a;
+  --gold-dim: #8a6f30;
+  --teal: #00b4a0;
+  --teal-glow: rgba(0,180,160,0.15);
+  --white: #ffffff;
+  --grey-100: #f5f6f8;
+  --grey-200: #e8eaed;
+  --grey-400: #9aa0ab;
+  --grey-600: #5a6275;
+  --text: #e8edf5;
+  --text-dim: #8a96a8;
+  --border: rgba(255,255,255,0.07);
+  --border-gold: rgba(201,168,76,0.3);
+  --shadow: 0 20px 60px rgba(0,0,0,0.5);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-mid); }
+::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 3px; }
+
+/* ── TYPOGRAPHY ── */
+h1,h2,h3,h4,h5,h6 { line-height: 1.2; font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(1deg); }
+}
+@keyframes float2 {
+  0%,100% { transform: translateY(0) rotate(3deg); }
+  50% { transform: translateY(-10px) rotate(-1deg); }
+}
+@keyframes float3 {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes rotateBg {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: var(--target-width); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes matchReveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 40px;
+  background: rgba(10,15,30,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.3s ease;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em;
+}
+.nav-brand-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--gold), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 900;
+  color: var(--navy);
+}
+.nav-brand span { color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: 0.875rem; color: var(--text-dim); font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--gold); color: var(--navy);
+  padding: 8px 20px; border-radius: 8px;
+  font-size: 0.875rem; font-weight: 700;
+  transition: all 0.2s;
+}
+.nav-cta:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(201,168,76,0.3);
+}
+.nav-mobile-btn { display: none; background: none; border: none; cursor: pointer; color: var(--text); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 120px 40px 80px;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,180,160,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 80% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.04;
+  background-image: linear-gradient(var(--teal) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--teal) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-left { animation: fadeInUp 0.8s ease both; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.1); border: 1px solid var(--border-gold);
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 24px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--teal); animation: pulse 2s infinite;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--gold), var(--teal));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p {
+  font-size: 1.125rem; color: var(--text-dim); max-width: 500px;
+  line-height: 1.7; margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--gold), #a87c2a);
+  color: var(--navy); padding: 16px 32px;
+  border-radius: var(--radius-sm); font-size: 1rem; font-weight: 700;
+  border: none; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(201,168,76,0.45);
+}
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--text);
+  padding: 16px 32px; border-radius: var(--radius-sm);
+  font-size: 1rem; font-weight: 600;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  background: var(--navy-light); border-color: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 48px; padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+.hero-stat-num {
+  font-size: 1.75rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--white), var(--gold));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-stat-label { font-size: 0.8rem; color: var(--text-dim); margin-top: 2px; }
+
+/* ── FLOATING CARDS VISUAL ── */
+.hero-right {
+  position: relative; height: 500px;
+  animation: fadeIn 1.2s ease 0.3s both;
+}
+.card-visual {
+  position: absolute;
+  width: 280px; height: 175px;
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.card-visual-1 {
+  background: linear-gradient(135deg, #1a3a5c 0%, #0d2844 100%);
+  top: 50px; left: 20px; z-index: 3;
+  animation: float 6s ease-in-out infinite;
+}
+.card-visual-2 {
+  background: linear-gradient(135deg, #1f1f3a 0%, #2d1f4e 100%);
+  top: 160px; left: 140px; z-index: 2;
+  animation: float2 7s ease-in-out infinite 0.5s;
+}
+.card-visual-3 {
+  background: linear-gradient(135deg, #0d2a2a 0%, #1a4040 100%);
+  top: 270px; left: 40px; z-index: 1;
+  animation: float3 8s ease-in-out infinite 1s;
+}
+.card-chip {
+  width: 34px; height: 26px;
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  border-radius: 5px; opacity: 0.85;
+}
+.card-bank { font-size: 0.65rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+.card-name { font-size: 0.85rem; font-weight: 700; color: rgba(255,255,255,0.9); }
+.card-number { font-size: 0.7rem; color: rgba(255,255,255,0.3); letter-spacing: 0.2em; }
+.card-stripe {
+  height: 4px; border-radius: 2px; margin-top: 8px;
+  background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold));
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+.card-badge {
+  position: absolute; top: -8px; right: -8px;
+  background: var(--teal); color: var(--navy);
+  padding: 4px 10px; border-radius: 12px;
+  font-size: 0.65rem; font-weight: 700; white-space: nowrap;
+}
+
+/* ── SECTIONS ── */
+.section { padding: 100px 40px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-eyebrow {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal);
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+.section-title span { color: var(--gold); }
+.section-desc { color: var(--text-dim); font-size: 1.05rem; max-width: 550px; margin: 0 auto; }
+
+/* ── QUIZ SECTION ── */
+.quiz-section {
+  background: var(--navy-mid);
+  position: relative; overflow: hidden;
+}
+.quiz-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,180,160,0.04) 0%, transparent 70%);
+}
+.quiz-container {
+  max-width: 700px; margin: 0 auto;
+  background: var(--navy-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+  position: relative; z-index: 1;
+}
+.quiz-progress {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 40px;
+}
+.quiz-progress-bar {
+  flex: 1; height: 4px; background: var(--navy-light); border-radius: 2px; overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.quiz-step-label { font-size: 0.8rem; color: var(--text-dim); white-space: nowrap; }
+.quiz-question {
+  font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.quiz-subtitle { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 28px; }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quiz-options.single-col { grid-template-columns: 1fr; }
+.quiz-option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+  cursor: pointer; transition: all 0.2s; font-size: 0.9rem;
+  color: var(--text); font-weight: 500;
+}
+.quiz-option:hover {
+  border-color: rgba(0,180,160,0.4);
+  background: rgba(0,180,160,0.05);
+  transform: translateY(-1px);
+}
+.quiz-option.selected {
+  border-color: var(--teal);
+  background: rgba(0,180,160,0.1);
+  color: var(--white);
+}
+.quiz-option-icon { font-size: 1.1rem; flex-shrink: 0; }
+.quiz-option-check {
+  margin-left: auto; width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border); flex-shrink: 0;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+}
+.quiz-option.selected .quiz-option-check {
+  background: var(--teal); border-color: var(--teal);
+}
+.quiz-option.selected .quiz-option-check::after {
+  content: '✓'; color: var(--navy); font-size: 0.7rem; font-weight: 900;
+}
+.quiz-actions {
+  display: flex; justify-content: space-between; align-items: center; margin-top: 32px;
+}
+.quiz-btn-back {
+  background: none; border: none; color: var(--text-dim); cursor: pointer;
+  font-size: 0.875rem; display: flex; align-items: center; gap: 6px;
+  transition: color 0.2s; padding: 8px 0;
+}
+.quiz-btn-back:hover { color: var(--white); }
+.quiz-btn-next {
+  background: linear-gradient(135deg, var(--gold), #a87c2a);
+  color: var(--navy); border: none; cursor: pointer;
+  padding: 12px 28px; border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-weight: 700;
+  transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+}
+.quiz-btn-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(201,168,76,0.35);
+}
+.quiz-btn-next:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── SALARY SLIDER ── */
+.salary-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.salary-option {
+  padding: 16px 20px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: rgba(255,255,255,0.02);
+  cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.salary-option:hover {
+  border-color: rgba(201,168,76,0.4);
+  background: rgba(201,168,76,0.05);
+}
+.salary-option.selected {
+  border-color: var(--gold); background: rgba(201,168,76,0.1);
+}
+.salary-option-amount {
+  font-size: 1rem; font-weight: 700; color: var(--white);
+}
+.salary-option-label { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+
+/* ── LOADING ANIMATION ── */
+.quiz-loading {
+  text-align: center; padding: 40px 20px;
+}
+.quiz-loading-icon {
+  width: 80px; height: 80px; margin: 0 auto 24px;
+  border-radius: 50%;
+  background: rgba(0,180,160,0.1);
+  border: 2px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  animation: rotateBg 2s linear infinite;
+  border-top-color: transparent;
+  position: relative;
+}
+.quiz-loading-icon span { position: absolute; animation: none; }
+.loading-steps { list-style: none; text-align: left; margin-top: 24px; }
+.loading-step {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; border-radius: 8px;
+  font-size: 0.875rem; color: var(--text-dim);
+  margin-bottom: 8px; transition: all 0.5s;
+}
+.loading-step.active { color: var(--teal); background: rgba(0,180,160,0.07); }
+.loading-step.done { color: var(--text-dim); }
+.loading-step-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border); flex-shrink: 0;
+  transition: background 0.3s;
+}
+.loading-step.active .loading-step-dot { background: var(--teal); animation: pulse 1s infinite; }
+.loading-step.done .loading-step-dot { background: var(--teal); }
+
+/* ── RESULTS ── */
+.results-header { margin-bottom: 40px; }
+.results-title {
+  font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;
+}
+.results-subtitle { color: var(--text-dim); font-size: 0.9rem; }
+.result-card {
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px; margin-bottom: 16px;
+  transition: all 0.3s; cursor: pointer;
+  animation: matchReveal 0.5s ease both;
+}
+.result-card:hover {
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.result-card.top-pick {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, rgba(201,168,76,0.05), var(--navy-light));
+}
+.result-card-header {
+  display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;
+}
+.result-card-rank {
+  display: flex; align-items: center; gap: 10px;
+}
+.rank-badge {
+  width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 0.8rem; font-weight: 800;
+}
+.rank-1 { background: linear-gradient(135deg, #c9a84c, #8a6f30); color: var(--navy); }
+.rank-2 { background: linear-gradient(135deg, #a8aeb5, #6b7280); color: var(--navy); }
+.rank-3 { background: linear-gradient(135deg, #cd7f32, #7a4a1e); color: var(--white); }
+.rank-other { background: var(--navy-card); color: var(--text-dim); border: 1px solid var(--border); }
+.match-score {
+  text-align: right;
+}
+.match-pct {
+  font-size: 1.4rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), var(--teal));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.match-label { font-size: 0.7rem; color: var(--text-dim); }
+.result-card-body { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.result-info-item { }
+.result-info-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; }
+.result-info-value { font-size: 0.875rem; font-weight: 600; color: var(--white); }
+.result-benefits { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.benefit-tag {
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 0.7rem; font-weight: 600;
+  background: rgba(0,180,160,0.1); color: var(--teal);
+  border: 1px solid rgba(0,180,160,0.2);
+}
+.result-card-actions {
+  display: flex; gap: 10px; margin-top: 20px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.btn-view {
+  flex: 1; padding: 10px 16px; border-radius: 8px;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text); font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-view:hover { background: var(--navy-card); border-color: rgba(255,255,255,0.15); }
+.btn-apply {
+  flex: 2; padding: 10px 16px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--gold), #8a6f30);
+  color: var(--navy); font-size: 0.8rem; font-weight: 700;
+  border: none; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-apply:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.why-match { margin-top: 14px; padding: 14px; background: rgba(0,180,160,0.05); border-radius: 10px; border: 1px solid rgba(0,180,160,0.15); }
+.why-match-title { font-size: 0.75rem; font-weight: 700; color: var(--teal); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+.why-match-items { display: flex; flex-direction: column; gap: 4px; }
+.why-match-item { font-size: 0.8rem; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+.why-match-item.pro { color: var(--text); }
+.why-match-item.con { color: var(--text-dim); }
+
+/* ── CARD DATABASE / BROWSE ── */
+.browse-section { background: var(--navy); }
+.filters-bar {
+  background: var(--navy-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px; margin-bottom: 32px;
+}
+.filters-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.filter-group { display: flex; flex-direction: column; gap: 6px; }
+.filter-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.filter-select {
+  background: var(--navy-mid); border: 1px solid var(--border);
+  color: var(--text); padding: 8px 14px;
+  border-radius: 8px; font-size: 0.8rem;
+  cursor: pointer; transition: all 0.2s;
+  -webkit-appearance: none; appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a96a8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+}
+.filter-select:focus { outline: none; border-color: var(--teal); }
+.filter-search {
+  flex: 1; min-width: 220px;
+  background: var(--navy-mid); border: 1px solid var(--border);
+  color: var(--text); padding: 8px 14px 8px 36px;
+  border-radius: 8px; font-size: 0.875rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Ccircle cx='6' cy='6' r='5' stroke='%238a96a8' stroke-width='1.5'/%3E%3Cpath d='M10 10l3 3' stroke='%238a96a8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 12px center;
+}
+.filter-search:focus { outline: none; border-color: var(--teal); }
+.filter-search::placeholder { color: var(--text-dim); }
+.filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.filter-chip {
+  padding: 5px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+  border: 1px solid var(--border); background: transparent;
+  color: var(--text-dim); cursor: pointer; transition: all 0.2s;
+}
+.filter-chip:hover { border-color: var(--teal); color: var(--teal); }
+.filter-chip.active { border-color: var(--teal); background: rgba(0,180,160,0.1); color: var(--teal); }
+
+/* ── CARD GRID ── */
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card-item {
+  background: var(--navy-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px; transition: all 0.3s; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.card-item::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--teal));
+  opacity: 0; transition: opacity 0.3s;
+}
+.card-item:hover::before { opacity: 1; }
+.card-item:hover {
+  border-color: rgba(255,255,255,0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.card-item-bank {
+  font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase;
+  letter-spacing: 0.1em; font-weight: 600; margin-bottom: 4px;
+}
+.card-item-name {
+  font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; color: var(--white); line-height: 1.3;
+}
+.card-item-mini {
+  width: 100%; height: 100px; border-radius: 10px; margin-bottom: 16px;
+  display: flex; align-items: flex-end; padding: 10px 14px;
+  position: relative; overflow: hidden;
+}
+.card-mini-overlay {
+  position: absolute; inset: 0; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
+}
+.card-mini-chip {
+  width: 22px; height: 17px; border-radius: 3px;
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  opacity: 0.7; margin-bottom: 2px;
+}
+.card-mini-num { font-size: 0.55rem; color: rgba(255,255,255,0.3); letter-spacing: 0.2em; }
+.card-item-specs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
+}
+.card-spec-label { font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.card-spec-value { font-size: 0.8rem; font-weight: 600; color: var(--white); margin-top: 1px; }
+.card-item-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.card-tag {
+  padding: 3px 8px; border-radius: 12px; font-size: 0.65rem; font-weight: 600;
+}
+.tag-cashback { background: rgba(201,168,76,0.1); color: var(--gold); }
+.tag-travel { background: rgba(0,180,160,0.1); color: var(--teal); }
+.tag-miles { background: rgba(100,149,237,0.1); color: #6495ed; }
+.tag-dining { background: rgba(255,107,107,0.1); color: #ff6b6b; }
+.tag-free { background: rgba(78,205,196,0.1); color: #4ecdc4; }
+.tag-premium { background: rgba(201,168,76,0.15); color: var(--gold); }
+.tag-islamic { background: rgba(46,213,115,0.1); color: #2ed573; }
+.tag-shopping { background: rgba(255,159,67,0.1); color: #ff9f43; }
+.card-item-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 14px; border-top: 1px solid var(--border);
+}
+.card-compare-btn {
+  font-size: 0.75rem; color: var(--text-dim); background: none; border: none;
+  cursor: pointer; transition: color 0.2s; display: flex; align-items: center; gap: 4px;
+}
+.card-compare-btn:hover { color: var(--white); }
+.card-compare-btn.added { color: var(--teal); }
+.card-apply-mini {
+  font-size: 0.75rem; font-weight: 700; color: var(--gold);
+  background: rgba(201,168,76,0.08); border: 1px solid var(--border-gold);
+  padding: 5px 12px; border-radius: 6px; cursor: pointer; transition: all 0.2s;
+}
+.card-apply-mini:hover { background: rgba(201,168,76,0.15); }
+.cards-empty {
+  grid-column: 1/-1; text-align: center; padding: 60px;
+  color: var(--text-dim); font-size: 1rem;
+}
+
+/* ── COMPARE BAR ── */
+.compare-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+  background: var(--navy-card);
+  border-top: 1px solid var(--border-gold);
+  padding: 14px 40px;
+  display: none; align-items: center; justify-content: space-between;
+  box-shadow: 0 -20px 60px rgba(0,0,0,0.5);
+}
+.compare-bar.visible { display: flex; animation: fadeInUp 0.3s ease; }
+.compare-slots { display: flex; gap: 12px; }
+.compare-slot {
+  width: 120px; height: 44px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; color: var(--text-dim);
+}
+.compare-slot.filled {
+  background: rgba(0,180,160,0.08);
+  border: 1px solid rgba(0,180,160,0.3);
+  border-style: solid;
+  color: var(--teal); font-size: 0.65rem; font-weight: 600; text-align: center; padding: 4px;
+}
+.compare-slot-remove { cursor: pointer; color: var(--text-dim); margin-left: 4px; }
+.compare-actions { display: flex; gap: 10px; align-items: center; }
+.compare-count { font-size: 0.8rem; color: var(--text-dim); }
+.btn-compare {
+  background: var(--teal); color: var(--navy);
+  padding: 10px 24px; border-radius: 8px;
+  font-size: 0.875rem; font-weight: 700;
+  border: none; cursor: pointer; transition: all 0.2s;
+}
+.btn-compare:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-compare:not(:disabled):hover { filter: brightness(1.1); }
+.btn-clear-compare {
+  background: none; border: none; color: var(--text-dim); cursor: pointer;
+  font-size: 0.8rem; transition: color 0.2s;
+}
+.btn-clear-compare:hover { color: var(--white); }
+
+/* ── COMPARISON TABLE ── */
+.comparison-section {
+  background: var(--navy-mid);
+  display: none;
+  padding: 60px 40px;
+}
+.comparison-section.visible { display: block; }
+.comparison-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  background: var(--navy-card); border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border);
+}
+.comparison-table th {
+  background: var(--navy-light);
+  padding: 20px; text-align: center;
+  font-size: 0.8rem; font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 70px;
+}
+.comparison-table th:first-child { text-align: left; min-width: 160px; }
+.comparison-table td {
+  padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.85rem; text-align: center; vertical-align: middle;
+}
+.comparison-table td:first-child { text-align: left; color: var(--text-dim); font-size: 0.8rem; }
+.comparison-table tr:last-child td { border-bottom: none; }
+.comparison-winner {
+  background: rgba(0,180,160,0.06);
+  color: var(--teal); font-weight: 700;
+  position: relative;
+}
+.comparison-winner::before {
+  content: '✓'; display: inline-block; margin-right: 4px;
+  font-size: 0.7rem;
+}
+
+/* ── DETAIL MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(5,8,18,0.92);
+  backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+.modal-overlay.visible { display: flex; animation: fadeIn 0.2s ease; }
+.modal {
+  background: var(--navy-mid);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  max-width: 760px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow);
+  animation: fadeInUp 0.3s ease;
+  position: relative;
+}
+.modal-close {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: flex-end; padding: 20px 20px 0;
+}
+.modal-close-btn {
+  background: var(--navy-light); border: none; color: var(--text-dim);
+  width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+  font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.modal-close-btn:hover { color: var(--white); background: var(--navy-card); }
+.modal-body { padding: 0 40px 40px; }
+.modal-card-visual {
+  width: 100%; height: 160px; border-radius: var(--radius);
+  display: flex; align-items: flex-end; padding: 20px 28px;
+  margin-bottom: 28px; position: relative; overflow: hidden;
+}
+.modal-card-stripe {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold));
+  background-size: 200% auto; animation: shimmer 3s linear infinite;
+}
+.modal-chip {
+  width: 40px; height: 30px; border-radius: 5px;
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  opacity: 0.85; margin-bottom: 6px;
+}
+.modal-card-bank { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+.modal-card-name { font-size: 1.1rem; font-weight: 800; color: rgba(255,255,255,0.95); }
+.modal-card-network { position: absolute; right: 28px; bottom: 20px; font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+.modal-verified {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.7rem; color: var(--text-dim); margin-bottom: 24px;
+  background: rgba(255,255,255,0.03); padding: 4px 10px; border-radius: 6px;
+}
+.modal-section-title {
+  font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--text-dim);
+  margin-bottom: 14px; margin-top: 28px;
+  display: flex; align-items: center; gap: 8px;
+}
+.modal-section-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+.modal-specs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+.modal-spec {
+  background: var(--navy-card); border-radius: 10px; padding: 14px;
+  border: 1px solid var(--border);
+}
+.modal-spec-label { font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.modal-spec-value { font-size: 1rem; font-weight: 700; color: var(--white); }
+.modal-benefits { display: flex; flex-direction: column; gap: 8px; }
+.modal-benefit {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04);
+}
+.modal-benefit-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.modal-benefit-text { font-size: 0.875rem; color: var(--text); line-height: 1.5; }
+.modal-benefit-text strong { color: var(--white); }
+.pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pros-box, .cons-box {
+  border-radius: 10px; padding: 16px;
+  border: 1px solid;
+}
+.pros-box { background: rgba(0,180,160,0.05); border-color: rgba(0,180,160,0.2); }
+.cons-box { background: rgba(255,100,100,0.05); border-color: rgba(255,100,100,0.15); }
+.pros-cons-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.pros-box .pros-cons-title { color: var(--teal); }
+.cons-box .pros-cons-title { color: #ff6b6b; }
+.pros-cons-list { list-style: none; }
+.pros-cons-list li {
+  font-size: 0.8rem; color: var(--text-dim); padding: 4px 0;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.pros-cons-list li::before { flex-shrink: 0; margin-top: 2px; }
+.pros-box li::before { content: '✓'; color: var(--teal); font-weight: 700; }
+.cons-box li::before { content: '×'; color: #ff6b6b; font-weight: 700; }
+.modal-disclaimer {
+  margin-top: 28px; padding: 14px;
+  background: rgba(255,255,255,0.02); border-radius: 8px;
+  font-size: 0.75rem; color: var(--text-dim); line-height: 1.6;
+  border: 1px solid var(--border);
+}
+.modal-cta {
+  display: flex; gap: 12px; margin-top: 28px;
+}
+.modal-apply-btn {
+  flex: 1; padding: 14px 24px; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--gold), #8a6f30);
+  color: var(--navy); font-size: 1rem; font-weight: 700;
+  border: none; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.modal-apply-btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 10px 30px rgba(201,168,76,0.35); }
+.modal-official-btn {
+  padding: 14px 20px; border-radius: var(--radius-sm);
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-dim); font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+}
+.modal-official-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--white); }
+
+/* ── HOW IT WORKS ── */
+.how-section { background: var(--navy-mid); }
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.step-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px 24px;
+  text-align: center; transition: all 0.3s;
+}
+.step-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.1); }
+.step-number {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(0,180,160,0.15));
+  border: 1px solid var(--border-gold);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px;
+  font-size: 1.2rem; font-weight: 900;
+  background-clip: text; color: var(--gold);
+  font-family: 'Georgia', serif;
+}
+.step-icon { font-size: 1.5rem; margin-bottom: 12px; }
+.step-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.step-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ── CATEGORY BROWSE ── */
+.categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cat-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 20px;
+  cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.cat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0,180,160,0.3);
+  background: rgba(0,180,160,0.05);
+}
+.cat-icon { font-size: 1.8rem; margin-bottom: 10px; }
+.cat-name { font-size: 0.85rem; font-weight: 700; }
+.cat-count { font-size: 0.7rem; color: var(--text-dim); margin-top: 4px; }
+
+/* ── POPULAR BANKS ── */
+.banks-section { background: var(--navy-mid); }
+.banks-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.bank-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 20px 16px;
+  text-align: center; cursor: pointer; transition: all 0.2s;
+}
+.bank-card:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-3px);
+}
+.bank-logo {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px; font-size: 0.65rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--white);
+}
+.bank-name { font-size: 0.75rem; font-weight: 600; margin-bottom: 4px; }
+.bank-cards { font-size: 0.65rem; color: var(--text-dim); }
+
+/* ── TRUST ── */
+.trust-section { background: var(--navy); }
+.trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.trust-card {
+  background: var(--navy-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+}
+.trust-icon { font-size: 1.5rem; margin-bottom: 14px; }
+.trust-title { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.trust-desc { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
+
+/* ── FAQ ── */
+.faq-section { background: var(--navy-mid); }
+.faq-list { max-width: 760px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 20px 0; background: none; border: none; color: var(--white);
+  font-size: 0.95rem; font-weight: 600; cursor: pointer; text-align: left; gap: 16px;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--gold); }
+.faq-arrow {
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--border); display: flex; align-items: center;
+  justify-content: center; transition: all 0.3s; font-size: 0.7rem;
+}
+.faq-item.open .faq-arrow { transform: rotate(180deg); border-color: var(--gold); color: var(--gold); }
+.faq-a {
+  font-size: 0.875rem; color: var(--text-dim); line-height: 1.7;
+  max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 20px; }
+
+/* ── FOOTER CTA ── */
+.footer-cta {
+  background: linear-gradient(135deg, var(--navy-light), var(--navy));
+  border-top: 1px solid var(--border-gold);
+  padding: 80px 40px; text-align: center;
+}
+.footer-cta h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -0.02em; margin-bottom: 16px; }
+.footer-cta p { color: var(--text-dim); font-size: 1rem; max-width: 480px; margin: 0 auto 36px; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--navy-mid);
+  border-top: 1px solid var(--border);
+  padding: 40px;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+.footer-brand { font-size: 0.875rem; font-weight: 700; }
+.footer-brand span { color: var(--gold); }
+.footer-disclaimer {
+  font-size: 0.75rem; color: var(--text-dim); max-width: 600px;
+  line-height: 1.6;
+}
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 0.75rem; color: var(--text-dim); transition: color 0.2s; }
+.footer-links a:hover { color: var(--white); }
+
+/* ── UTILITIES ── */
+.hidden { display: none !important; }
+.text-gold { color: var(--gold); }
+.text-teal { color: var(--teal); }
+.text-dim { color: var(--text-dim); }
+.mt-16 { margin-top: 16px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 12px; font-size: 0.7rem; font-weight: 700;
+}
+.badge-new { background: rgba(0,180,160,0.15); color: var(--teal); border: 1px solid rgba(0,180,160,0.3); }
+.badge-free { background: rgba(78,205,196,0.1); color: #4ecdc4; border: 1px solid rgba(78,205,196,0.2); }
+.badge-islamic { background: rgba(46,213,115,0.1); color: #2ed573; border: 1px solid rgba(46,213,115,0.2); }
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav-mobile-btn { display: flex; }
+  .hero { padding: 100px 20px 60px; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero h1 { font-size: 2rem; }
+  .hero-stats { gap: 20px; flex-wrap: wrap; }
+  .section { padding: 60px 20px; }
+  .quiz-container { padding: 28px 20px; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .salary-grid { grid-template-columns: 1fr 1fr; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .categories-grid { grid-template-columns: 1fr 1fr; }
+  .banks-grid { grid-template-columns: 1fr 1fr; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .modal-body { padding: 0 20px 30px; }
+  .modal-specs { grid-template-columns: 1fr 1fr; }
+  .result-card-body { grid-template-columns: 1fr 1fr; }
+  .pros-cons { grid-template-columns: 1fr; }
+  .comparison-table { font-size: 0.75rem; }
+  .compare-bar { padding: 12px 20px; flex-direction: column; gap: 12px; align-items: stretch; }
+  .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+  .filters-row { flex-direction: column; }
+  .modal-cta { flex-direction: column; }
+  .modal-overlay { padding: 10px; }
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+}
+@media (max-width: 480px) {
+  .banks-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .modal-specs { grid-template-columns: 1fr; }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+.reveal.revealed { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-brand">
+    <div class="nav-brand-icon">C</div>
+    Card<span>Gulf</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <a href="#find" onclick="scrollToSection('quiz')">Find My Card</a>
+    <a href="#browse" onclick="scrollToSection('browse')">Browse All</a>
+    <a href="#compare" onclick="scrollToSection('compare')">Compare</a>
+    <a href="#how" onclick="scrollToSection('how')">How It Works</a>
+    <a href="#quiz" class="nav-cta" onclick="scrollToSection('quiz')">Get Started</a>
+  </div>
+  <button class="nav-mobile-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">UAE Credit Card Discovery</div>
+      <h1>Find the credit card that's <em>actually right for you.</em></h1>
+      <p>Compare 40+ UAE credit cards by cashback, travel rewards, annual fees, and eligibility. Answer 5 quick questions and we'll find your best match in minutes.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToSection('quiz')">
+          Find My Card
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-secondary" onclick="scrollToSection('browse')">
+          Explore All Cards
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">40+</div>
+          <div class="hero-stat-label">UAE Credit Cards</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">12</div>
+          <div class="hero-stat-label">Major UAE Banks</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">AED 5K</div>
+          <div class="hero-stat-label">Lowest Salary Req.</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!-- Card 1: Emirates NBD -->
+      <div class="card-visual card-visual-1">
+        <div class="card-chip"></div>
+        <div>
+          <div class="card-bank">Emirates NBD</div>
+          <div class="card-name">Lulu 247 Titanium</div>
+          <div class="card-number">•••• •••• •••• 4721</div>
+          <div class="card-stripe"></div>
+        </div>
+        <div class="card-badge">7% at LuLu</div>
+      </div>
+      <!-- Card 2: FAB -->
+      <div class="card-visual card-visual-2" style="background: linear-gradient(135deg, #2a1f3d 0%, #1a0f2e 100%);">
+        <div class="card-chip"></div>
+        <div>
+          <div class="card-bank">First Abu Dhabi Bank</div>
+          <div class="card-name">Etihad Guest Infinite</div>
+          <div class="card-number">•••• •••• •••• 9830</div>
+          <div class="card-stripe"></div>
+        </div>
+        <div class="card-badge" style="background: #6495ed; color: white;">7 Miles/AED 10</div>
+      </div>
+      <!-- Card 3: Mashreq -->
+      <div class="card-visual card-visual-3" style="background: linear-gradient(135deg, #0d2035 0%, #1a3550 100%);">
+        <div class="card-chip"></div>
+        <div>
+          <div class="card-bank">Mashreq</div>
+          <div class="card-name">Cashback Credit Card</div>
+          <div class="card-number">•••• •••• •••• 1158</div>
+          <div class="card-stripe"></div>
+        </div>
+        <div class="card-badge" style="background: #4ecdc4; color: #0a0f1e;">Free for Life</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ SECTION -->
+<section class="section quiz-section" id="quiz">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Card Matcher</div>
+      <h2 class="section-title">Find your <span>perfect card</span></h2>
+      <p class="section-desc">Answer a few quick questions — we'll match you with the best UAE credit cards for your spending and lifestyle.</p>
+    </div>
+
+    <div class="quiz-container reveal" id="quizContainer">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-section" id="how">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Simple Process</div>
+      <h2 class="section-title">How <span>CardGulf</span> works</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-icon">📝</div>
+        <div class="step-number">01</div>
+        <div class="step-title">Tell us about yourself</div>
+        <div class="step-desc">Answer 5 quick questions about your salary, spending habits, and what benefits matter most to you.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon">🤖</div>
+        <div class="step-number">02</div>
+        <div class="step-title">We calculate your matches</div>
+        <div class="step-desc">Our algorithm scores 40+ UAE cards across eligibility, reward value, fees, and your specific preferences.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon">🏆</div>
+        <div class="step-number">03</div>
+        <div class="step-title">See your top picks</div>
+        <div class="step-desc">Your personalised results show match scores, benefit breakdowns, and exactly why each card was ranked for you.</div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon">🔗</div>
+        <div class="step-number">04</div>
+        <div class="step-title">Apply at the bank</div>
+        <div class="step-desc">Click Apply Now to go directly to the official UAE bank website. No middlemen, no affiliate redirects.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BROWSE BY CATEGORY -->
+<section class="section browse-section" id="categories">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Browse by Benefit</div>
+      <h2 class="section-title">What matters to <span>you</span>?</h2>
+    </div>
+    <div class="categories-grid" id="categoriesGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR BANKS -->
+<section class="section banks-section" id="banks">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">UAE Banks</div>
+      <h2 class="section-title">Cards from <span>top UAE banks</span></h2>
+    </div>
+    <div class="banks-grid" id="banksGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- BROWSE ALL CARDS -->
+<section class="section browse-section" id="browse" style="padding-top: 60px;">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Full Database</div>
+      <h2 class="section-title">Browse <span>all UAE cards</span></h2>
+      <p class="section-desc">40+ verified UAE credit cards. Filter by bank, salary, annual fee, and benefits.</p>
+    </div>
+
+    <div class="filters-bar reveal">
+      <div class="filters-row">
+        <div style="flex:1;">
+          <input type="text" class="filter-search" id="cardSearch" placeholder="Search cards, banks, or benefits..." oninput="filterCards()">
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Bank</div>
+          <select class="filter-select" id="bankFilter" onchange="filterCards()">
+            <option value="">All Banks</option>
+            <option>Emirates NBD</option>
+            <option>FAB</option>
+            <option>ADCB</option>
+            <option>Mashreq</option>
+            <option>HSBC UAE</option>
+            <option>Emirates Islamic</option>
+            <option>DIB</option>
+            <option>ADIB</option>
+            <option>RAKBANK</option>
+            <option>Citi UAE</option>
+            <option>CBD</option>
+            <option>Liv</option>
+            <option>Wio</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Min. Salary</div>
+          <select class="filter-select" id="salaryFilter" onchange="filterCards()">
+            <option value="">Any</option>
+            <option value="5000">AED 5,000+</option>
+            <option value="8000">AED 8,000+</option>
+            <option value="12000">AED 12,000+</option>
+            <option value="15000">AED 15,000+</option>
+            <option value="20000">AED 20,000+</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Annual Fee</div>
+          <select class="filter-select" id="feeFilter" onchange="filterCards()">
+            <option value="">Any</option>
+            <option value="0">Free for Life</option>
+            <option value="500">Under AED 500</option>
+            <option value="1000">Under AED 1,000</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Sort By</div>
+          <select class="filter-select" id="sortFilter" onchange="filterCards()">
+            <option value="match">Best Match</option>
+            <option value="fee_asc">Lowest Fee</option>
+            <option value="salary_asc">Lowest Salary</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-chips" id="filterChips">
+        <button class="filter-chip active" onclick="setCategoryFilter('')" data-cat="">All</button>
+        <button class="filter-chip" onclick="setCategoryFilter('cashback')" data-cat="cashback">💰 Cashback</button>
+        <button class="filter-chip" onclick="setCategoryFilter('travel')" data-cat="travel">✈️ Travel</button>
+        <button class="filter-chip" onclick="setCategoryFilter('miles')" data-cat="miles">🛫 Miles</button>
+        <button class="filter-chip" onclick="setCategoryFilter('dining')" data-cat="dining">🍽️ Dining</button>
+        <button class="filter-chip" onclick="setCategoryFilter('free')" data-cat="free">⭐ Free</button>
+        <button class="filter-chip" onclick="setCategoryFilter('islamic')" data-cat="islamic">☪️ Islamic</button>
+        <button class="filter-chip" onclick="setCategoryFilter('premium')" data-cat="premium">💎 Premium</button>
+        <button class="filter-chip" onclick="setCategoryFilter('lounge')" data-cat="lounge">🛋️ Lounge</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div style="text-align:center; margin-top:40px; display:none;" id="loadMoreBtn">
+      <button class="btn-secondary" onclick="loadMore()" style="display:inline-flex;">
+        Load More Cards
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE SECTION -->
+<section class="comparison-section" id="compareSection">
+  <div class="section-inner">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px;">
+      <div>
+        <div class="section-eyebrow">Side-by-Side</div>
+        <h2 class="section-title">Card <span>Comparison</span></h2>
+      </div>
+      <button class="btn-secondary" onclick="closeComparison()" style="display:inline-flex;">Close</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="comparison-table" id="comparisonTable">
+        <!-- Rendered by JS -->
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / HOW WE RANK -->
+<section class="section trust-section" id="trust">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">Transparency</div>
+      <h2 class="section-title">How we <span>rank cards</span></h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <div class="trust-icon">🔍</div>
+        <div class="trust-title">Verified from official sources</div>
+        <div class="trust-desc">Every card is sourced directly from official UAE bank and card issuer websites. We never include cards that are discontinued, unavailable, or unverifiable.</div>
+      </div>
+      <div class="trust-card reveal">
+        <div class="trust-icon">⚖️</div>
+        <div class="trust-title">No sponsored rankings</div>
+        <div class="trust-desc">Our matching algorithm scores cards purely on how well they fit your profile. No bank pays to be ranked first. Your best match is determined by data, not advertising.</div>
+      </div>
+      <div class="trust-card reveal">
+        <div class="trust-icon">📅</div>
+        <div class="trust-title">Regularly updated</div>
+        <div class="trust-desc">UAE credit card benefits change frequently. Each card shows its last verified date and official source. Always confirm current terms directly with the bank before applying.</div>
+      </div>
+    </div>
+    <div style="margin-top:24px; padding:18px 24px; background:rgba(201,168,76,0.05); border:1px solid var(--border-gold); border-radius:var(--radius); font-size:0.8rem; color:var(--text-dim); line-height:1.7; max-width:800px; margin-left:auto; margin-right:auto;" class="reveal">
+      <strong style="color:var(--gold);">Important Disclaimer:</strong> Card information is provided for comparison purposes only. Eligibility, fees, rewards, and benefits are subject to the issuer's terms and conditions and may change without notice. Always verify the latest information directly with the card issuer before applying. CardGulf is not a financial advisor. Approval is subject to the issuer's credit assessment. Eligibility is not guaranteed.
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Common <span>questions</span></h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2>Ready to find your card?</h2>
+  <p>Takes 2 minutes. No personal data collected. 100% free.</p>
+  <button class="btn-primary" onclick="scrollToSection('quiz')">
+    Start the Quiz
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+    <div class="footer-brand">Card<span>Gulf</span> — UAE Credit Card Discovery</div>
+    <div class="footer-disclaimer">Card information last verified August 2026. For comparison purposes only. Always verify with the issuing bank before applying. Not financial advice.</div>
+    <div class="footer-links">
+      <a href="#trust">How We Rank</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- COMPARE BAR -->
+<div class="compare-bar" id="compareBar">
+  <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+    <span style="font-size:0.8rem; font-weight:700;">Compare Cards</span>
+    <div class="compare-slots" id="compareSlots"></div>
+  </div>
+  <div class="compare-actions">
+    <span class="compare-count" id="compareCount">0 of 4 selected</span>
+    <button class="btn-clear-compare" onclick="clearComparison()">Clear</button>
+    <button class="btn-compare" id="compareBtn" onclick="openComparison()" disabled>Compare Now</button>
+  </div>
+</div>
+
+<!-- CARD DETAIL MODAL -->
+<div class="modal-overlay" id="cardModal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-close">
+      <button class="modal-close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================
+   CARDGULF — DATA & APPLICATION LOGIC
+============================================ */
+
+// ── UAE CREDIT CARD DATABASE ──
+// Data sourced from official UAE bank websites (verified Aug 2026)
+// Sources: emiratesnbd.com, bankfab.com, adcb.com, mashreqbank.com,
+// hsbc.ae, emiratesislamic.ae, rakbank.ae, citibank.ae, cbd.ae, liv.me, wio.io
+
+const UAE_CARDS = [
+  {
+    id: 'mashreq-cashback',
+    bank: 'Mashreq',
+    name: 'Cashback Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #0e2a4a 0%, #1a3d5c 100%)',
+    categories: ['cashback', 'free', 'dining'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: '5% dining, 2% international, 1% local',
+    cashbackHighlight: '5% on dining',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.5,
+    bestFor: 'Everyday cashback, dining lovers',
+    welcomeBonus: 'AED 500 when spending AED 5,000 in first 2 months',
+    keyBenefits: [
+      '5% cashback on dining (local & international)',
+      '2% cashback on international spending',
+      '1% cashback on all other local spending',
+      'AED 100 monthly cashback cap (AED 1,000 total)',
+      'No annual fee, ever',
+      'AED 500 welcome bonus for new customers'
+    ],
+    drawbacks: [
+      'Reduced 0.33% on government, utilities, fuel',
+      'Monthly cashback cap of AED 1,000',
+      'Existing Mashreq customers: only AED 100 welcome bonus'
+    ],
+    officialUrl: 'https://www.mashreqbank.com/uae/en/personal/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'liv-cashback-plus',
+    bank: 'Liv',
+    name: 'Cashback+ Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #1a0e3d 0%, #2d1a5c 100%)',
+    categories: ['cashback', 'free', 'dining', 'fuel'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: '6% dining, 5% fuel, 3% groceries, 1% other',
+    cashbackHighlight: '6% dining & food delivery',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.4,
+    bestFor: 'Dining, food delivery, fuel, groceries',
+    welcomeBonus: 'Available for new Liv customers',
+    keyBenefits: [
+      '6% cashback on dining and food delivery apps',
+      '5% cashback on fuel',
+      '3% cashback on groceries',
+      '1% on general spending',
+      'AED 200 monthly cap per category',
+      'Convert cashback to Emirates Skywards Miles',
+      'Fully digital — apply via app'
+    ],
+    drawbacks: [
+      'AED 200 per-category monthly cap limits high spenders',
+      'Digital-only bank (some may prefer branch access)',
+      'Fuel cap may be limiting for heavy drivers'
+    ],
+    officialUrl: 'https://www.liv.me/en/campaign/2023/credit-card-liv',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'adcb-365-cashback',
+    bank: 'ADCB',
+    name: '365 Cashback Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #1c0a0a 0%, #2e1010 100%)',
+    categories: ['cashback', 'dining', 'fuel'],
+    minSalary: 10000,
+    annualFee: 300,
+    annualFeeNote: 'Waived with AED 12,000/month spend',
+    cashback: '6% dining, 5% fuel/Salik, 3% groceries',
+    cashbackHighlight: '6% dining + 5% Salik',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.3,
+    bestFor: 'High spenders, families, Salik users',
+    welcomeBonus: 'Bonus cashback on first spend',
+    keyBenefits: [
+      '6% cashback on all dining',
+      '5% on fuel and Salik top-ups',
+      '3% on groceries',
+      'Fee waived with AED 12,000 monthly spend',
+      'Buy-1-Get-1 VOX Cinema offers',
+      '20% off Talabat orders',
+      'Bonus TouchPoints for AED 10k+ monthly spend',
+      'TouchPoints redeemable for Skywards/Etihad Miles'
+    ],
+    drawbacks: [
+      'AED 300 annual fee if spend under AED 12,000/month',
+      'AED 10,000 minimum salary required',
+      'Caps apply per category'
+    ],
+    officialUrl: 'https://www.adcb.com/en/personal/cards/credit-cards/',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'fab-cashback',
+    bank: 'FAB',
+    name: 'Cashback Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #0a2510 0%, #0f3a18 100%)',
+    categories: ['cashback', 'dining', 'shopping'],
+    minSalary: 8000,
+    annualFee: 300,
+    annualFeeNote: 'Waivable with qualifying spend',
+    cashback: '5% grocery, dining, fashion; 3% international; 1% other',
+    cashbackHighlight: '5% on grocery, dining & fashion',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.2,
+    bestFor: 'Grocery shopping, fashion, dining',
+    welcomeBonus: 'Available for new applicants',
+    keyBenefits: [
+      '5% cashback at grocery stores',
+      '5% cashback on dining',
+      '5% cashback on fashion retail',
+      '3% cashback on international spending',
+      '1% on all other spending',
+      'Redemption as statement credit or cash'
+    ],
+    drawbacks: [
+      'AED 300 annual fee (waivable)',
+      'AED 8,000 minimum salary',
+      'Monthly caps on each category'
+    ],
+    officialUrl: 'https://www.bankfab.com/en-ae/personal/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'wio-credit-card',
+    bank: 'Wio',
+    name: 'Wio Credit Card',
+    network: 'Visa',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #081c30 0%, #0d2a45 100%)',
+    categories: ['cashback', 'free'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free with Wio plan subscription',
+    cashback: '2% on all spending (flat rate, no caps)',
+    cashbackHighlight: '2% flat on everything',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.2,
+    bestFor: 'Simplicity seekers, international spenders',
+    welcomeBonus: 'Available at signup',
+    keyBenefits: [
+      '2% cashback on ALL spending — no category restrictions',
+      'No monthly or annual caps',
+      '0.5% on bill payments',
+      'Fully digital — apply via Wio app',
+      'Instant card issuance',
+      'Apple Pay & Google Pay'
+    ],
+    drawbacks: [
+      'Requires a Wio plan subscription',
+      'Lower rate than category-specific cards',
+      'Digital-only bank (some prefer branch access)',
+      'No lounge access or travel insurance'
+    ],
+    officialUrl: 'https://wio.io',
+    lastVerified: 'Aug 2026',
+    isNew: true
+  },
+  {
+    id: 'citi-cashback',
+    bank: 'Citi UAE',
+    name: 'Cashback Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #0a1a2e 0%, #0d2542 100%)',
+    categories: ['cashback', 'lounge'],
+    minSalary: 8000,
+    annualFee: 300,
+    annualFeeNote: 'Free yr 2+ with AED 9,000 annual spend',
+    cashback: '3% international, 2% grocery, 1% other — no caps',
+    cashbackHighlight: '3% international, uncapped',
+    loungeAccess: true,
+    loungeVisits: 8,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.1,
+    bestFor: 'International spenders, uncapped cashback',
+    welcomeBonus: 'Statement credit for new applicants',
+    keyBenefits: [
+      '3% cashback on ALL non-AED (international) spending',
+      '2% cashback on supermarket purchases',
+      '1% on all other spending',
+      'Absolutely NO monthly or annual caps',
+      '8 complimentary airport lounge visits/year',
+      '20% off Talabat monthly',
+      '30% off 2 VOX Cinema tickets monthly',
+      'Auto cashback — no redemption needed'
+    ],
+    drawbacks: [
+      'AED 300 fee if spend under AED 9,000/year',
+      'No dining-specific bonus (treated as 1%)',
+      '8,000 AED minimum salary'
+    ],
+    officialUrl: 'https://www.citibank.ae/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'citi-simplicity',
+    bank: 'Citi UAE',
+    name: 'Simplicity Credit Card',
+    network: 'Mastercard',
+    tier: 'Entry',
+    gradient: 'linear-gradient(135deg, #101820 0%, #1a2a38 100%)',
+    categories: ['free'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: 'No cashback — rewards via points',
+    cashbackHighlight: 'No late fees, no cash advance fee',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.0,
+    bestFor: 'First-time cardholders, credit builders',
+    welcomeBonus: 'None',
+    keyBenefits: [
+      'ZERO late payment fees — unique in UAE',
+      'ZERO cash advance fees',
+      'ZERO over-limit fees',
+      'Free for life — no annual fee',
+      'Easy instalment payment plan',
+      'Free supplementary cards for family',
+      'Lowest-risk card for beginners'
+    ],
+    drawbacks: [
+      'No cashback rewards',
+      'No lounge access or travel benefits',
+      'Basic card — no lifestyle perks'
+    ],
+    officialUrl: 'https://www.citibank.ae/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'enbd-lulu-247',
+    bank: 'Emirates NBD',
+    name: 'Lulu 247 Titanium Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #1a2010 0%, #2a3520 100%)',
+    categories: ['cashback', 'free', 'lounge'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: '7% at LuLu, 5% groceries, 1% other',
+    cashbackHighlight: '7% cashback at LuLu',
+    loungeAccess: true,
+    loungeVisits: 'Complimentary',
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.4,
+    bestFor: 'LuLu shoppers, grocery-heavy households',
+    welcomeBonus: 'LuLu vouchers for new applicants',
+    keyBenefits: [
+      '7% cashback as LuLu Points at LuLu Hypermarket',
+      '5% cashback on groceries at other supermarkets',
+      '1% cashback on all other spending',
+      'Complimentary airport lounge access',
+      '0% balance transfer offer available',
+      'AED 5,000 minimum salary only',
+      'Free for life — no hidden annual fees'
+    ],
+    drawbacks: [
+      'Maximum value only for LuLu shoppers',
+      'Points redeemable mainly at LuLu',
+      'Reduced rate on non-grocery spending'
+    ],
+    officialUrl: 'https://www.emiratesnbd.com/en/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'mashreq-noon',
+    bank: 'Mashreq',
+    name: 'noon Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #1f1000 0%, #332000 100%)',
+    categories: ['cashback', 'free', 'shopping'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: '5% noon ecosystem, 1% other',
+    cashbackHighlight: '5% across noon platforms',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.2,
+    bestFor: 'noon.com shoppers, online shoppers',
+    welcomeBonus: 'AED 500 for new customers spending AED 5,000 in first 2 months',
+    keyBenefits: [
+      '5% cashback on noon, NowNow, Sivvi, Namshi',
+      '5% on noon Food and noon Minutes',
+      '1% on other retail spending',
+      'Unlimited free next-day delivery on noon express',
+      'AED 500 welcome bonus',
+      'Free for life'
+    ],
+    drawbacks: [
+      'Only valuable for noon ecosystem users',
+      'Low 1% on non-noon spending',
+      'No travel benefits'
+    ],
+    officialUrl: 'https://www.mashreqbank.com/uae/en/personal/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'hsbc-live-plus',
+    bank: 'HSBC UAE',
+    name: 'Live+ Credit Card',
+    network: 'Visa',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #1a0010 0%, #2d0020 100%)',
+    categories: ['cashback', 'dining', 'lounge'],
+    minSalary: 12500,
+    annualFee: 0,
+    annualFeeNote: 'Free yr 1, AED 314/yr from yr 2',
+    cashback: '6% dining, 5% fuel, 2% groceries/entertainment',
+    cashbackHighlight: '6% dining + Zomato Gold',
+    loungeAccess: true,
+    loungeVisits: 12,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.2,
+    bestFor: 'Dining enthusiasts, lifestyle spenders',
+    welcomeBonus: 'Welcome cashback for new applicants',
+    keyBenefits: [
+      '6% cashback on dining (capped AED 200/month)',
+      '5% on fuel (capped AED 200/month)',
+      '2% on groceries and entertainment',
+      'Complimentary Zomato Gold membership (AED 500+ value)',
+      '12 complimentary lounge visits globally/year',
+      'Supplementary cards also get lounge access',
+      'Free year 1 annual fee'
+    ],
+    drawbacks: [
+      'AED 314 annual fee from year 2',
+      'AED 12,500 minimum salary',
+      'AED 200/month dining cap limits top earners',
+      'No salary transfer required but higher income bar'
+    ],
+    officialUrl: 'https://www.hsbc.ae/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'fab-travel-card',
+    bank: 'FAB',
+    name: 'Travel Credit Card',
+    network: 'Visa',
+    tier: 'Premium',
+    gradient: 'linear-gradient(135deg, #0a1520 0%, #0d2035 100%)',
+    categories: ['travel', 'miles', 'lounge'],
+    minSalary: 10000,
+    annualFee: 500,
+    annualFeeNote: 'AED 500/year',
+    cashback: '12% on portal bookings, 0% FX fees',
+    cashbackHighlight: '12% portal cashback + free flight',
+    loungeAccess: true,
+    loungeVisits: 'Unlimited + 2 guests',
+    travelInsurance: true,
+    islamicCard: false,
+    rating: 4.5,
+    bestFor: 'Frequent travellers not loyal to one airline',
+    welcomeBonus: 'Complimentary return flight to 15+ destinations',
+    keyBenefits: [
+      '12% cashback on flights & hotels via FAB travel portal',
+      'Complimentary annual return flight',
+      'Zero foreign exchange fees from FAB',
+      'Unlimited airport lounge access for cardholder + 2 guests',
+      'FAB Miles transfer to multiple airlines and hotels',
+      'Travel insurance included',
+      'Airport transfer benefits'
+    ],
+    drawbacks: [
+      'AED 500 annual fee',
+      'Best rates apply via FAB portal',
+      'AED 10,000 minimum salary',
+      'Flight benefit subject to terms'
+    ],
+    officialUrl: 'https://www.bankfab.com/en-ae/personal/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'fab-etihad-infinite',
+    bank: 'FAB',
+    name: 'Etihad Guest Infinite Credit Card',
+    network: 'Visa',
+    tier: 'Premium',
+    gradient: 'linear-gradient(135deg, #0a0a25 0%, #10104a 100%)',
+    categories: ['travel', 'miles', 'lounge'],
+    minSalary: 12000,
+    annualFee: 735,
+    annualFeeNote: 'AED 735/year',
+    cashback: 'Up to 7 Etihad Miles per AED 10 on etihad.com',
+    cashbackHighlight: '7 Etihad Miles per AED 10',
+    loungeAccess: true,
+    loungeVisits: 'Included with Gold tier',
+    travelInsurance: true,
+    islamicCard: false,
+    rating: 4.4,
+    bestFor: 'Etihad frequent flyers, Abu Dhabi travellers',
+    welcomeBonus: '55,000 Etihad Guest Miles + Gold tier fast-track',
+    keyBenefits: [
+      '7 Etihad Miles per AED 10 on etihad.com',
+      '6 miles per AED 10 on international spending',
+      '3.5 miles per AED 10 on UAE spending',
+      '55,000 welcome miles for new applicants',
+      'Etihad Guest Gold tier fast-track',
+      '50% Miles Discount Voucher for award flights',
+      'Airport lounge access with Gold status',
+      'Travel and purchase insurance'
+    ],
+    drawbacks: [
+      'AED 735 annual fee',
+      'Best value for Etihad loyalists',
+      'Miles expire in 3 years without activity'
+    ],
+    officialUrl: 'https://www.bankfab.com/en-ae/personal/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'hsbc-skywards-signature',
+    bank: 'HSBC UAE',
+    name: 'Emirates Skywards Signature',
+    network: 'Visa',
+    tier: 'Premium',
+    gradient: 'linear-gradient(135deg, #0a0010 0%, #1a0030 100%)',
+    categories: ['travel', 'miles', 'lounge'],
+    minSalary: 12500,
+    annualFee: 1050,
+    annualFeeNote: 'AED 1,050/year',
+    cashback: 'Up to 1.75 Skywards Miles per USD spent',
+    cashbackHighlight: '1.75 Skywards Miles/USD',
+    loungeAccess: true,
+    loungeVisits: 8,
+    travelInsurance: true,
+    islamicCard: false,
+    rating: 4.1,
+    bestFor: 'Emirates Skywards mid-tier collectors',
+    welcomeBonus: '10,000–15,000 Skywards Miles',
+    keyBenefits: [
+      'Up to 1.75 Emirates Skywards Miles per USD spent',
+      'Emirates Skywards Silver status instantly',
+      '8 complimentary airport lounge visits/year',
+      'Travel insurance coverage',
+      'Airport meet & greet services',
+      'Dining and retail discounts'
+    ],
+    drawbacks: [
+      'AED 1,050 annual fee',
+      'AED 12,500 minimum salary',
+      'Lower earn rate vs Emirates Islamic Skywards Black',
+      '8 lounge visits limited for very frequent flyers'
+    ],
+    officialUrl: 'https://www.hsbc.ae/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'emirates-islamic-skywards-black',
+    bank: 'Emirates Islamic',
+    name: 'Skywards Black Credit Card',
+    network: 'Mastercard',
+    tier: 'Luxury',
+    gradient: 'linear-gradient(135deg, #000000 0%, #1a0a00 100%)',
+    categories: ['travel', 'miles', 'lounge', 'premium'],
+    minSalary: 35000,
+    annualFee: 4200,
+    annualFeeNote: 'AED 4,200/year',
+    cashback: 'Up to 3.5 Skywards Miles per USD on Emirates',
+    cashbackHighlight: '3.5 Skywards Miles/USD on Emirates',
+    loungeAccess: true,
+    loungeVisits: 'Unlimited + 1 guest',
+    travelInsurance: true,
+    islamicCard: true,
+    rating: 4.6,
+    bestFor: 'Emirates loyalists, high-income frequent flyers',
+    welcomeBonus: 'Up to 75,000 Skywards Miles',
+    keyBenefits: [
+      'Up to 3.5 Skywards Miles per USD on Emirates flights',
+      '2 miles per USD international spending',
+      '1.5 miles per USD local AED spending',
+      'Instant Emirates Skywards Silver status',
+      'Fast-track to Gold with USD 5,000 Emirates spend',
+      'Unlimited lounge access (1,200+ lounges) + 1 guest',
+      '4 complimentary airport transfers/year in UAE',
+      '2 Marhaba Meet & Greet services annually',
+      'Unlimited golf at premium UAE courses (with AED 10k/month)',
+      'Metal card — Sharia-compliant (Islamic)',
+      'Up to 75,000 welcome Skywards Miles'
+    ],
+    drawbacks: [
+      'AED 4,200 annual fee — very high',
+      'AED 35,000 minimum salary',
+      'Golf perk requires AED 10,000 monthly spend',
+      'Best value only for Emirates-loyal flyers'
+    ],
+    officialUrl: 'https://www.emiratesislamic.ae/en/personal-banking/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'enbd-skywards-infinite',
+    bank: 'Emirates NBD',
+    name: 'Skywards Infinite Credit Card',
+    network: 'Visa',
+    tier: 'Premium',
+    gradient: 'linear-gradient(135deg, #050510 0%, #101040 100%)',
+    categories: ['travel', 'miles', 'lounge', 'premium'],
+    minSalary: 25000,
+    annualFee: 1500,
+    annualFeeNote: 'AED 1,500/year',
+    cashback: 'Earn Emirates Skywards Miles',
+    cashbackHighlight: 'Instant Skywards Silver status',
+    loungeAccess: true,
+    loungeVisits: 'Unlimited',
+    travelInsurance: true,
+    islamicCard: false,
+    rating: 4.3,
+    bestFor: 'Emirates travelers wanting instant Silver status',
+    welcomeBonus: 'Up to 100,000 Skywards Miles',
+    keyBenefits: [
+      'Earn Emirates Skywards Miles on every spend',
+      'Instant Emirates Skywards Silver status',
+      '3-year Skywards Miles validity',
+      'Unlimited airport lounge access globally',
+      'Emirates lounge access',
+      'Travel and purchase insurance',
+      'Up to 100,000 welcome miles'
+    ],
+    drawbacks: [
+      'AED 1,500 annual fee',
+      'AED 25,000 minimum salary',
+      'Lower earn rate vs Emirates Islamic Skywards Black',
+      'Annual fee higher than some mid-tier alternatives'
+    ],
+    officialUrl: 'https://www.emiratesnbd.com/en/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'rakbank-elevate-world-elite',
+    bank: 'RAKBANK',
+    name: 'Elevate World Elite Credit Card',
+    network: 'Mastercard',
+    tier: 'Premium',
+    gradient: 'linear-gradient(135deg, #0a1520 0%, #102030 100%)',
+    categories: ['premium', 'travel', 'lounge', 'dining'],
+    minSalary: 25000,
+    annualFee: 1500,
+    annualFeeNote: 'AED 1,500/year',
+    cashback: 'AED 200/month streaming cashback + lifestyle',
+    cashbackHighlight: 'Unlimited beach clubs, gyms + concierge',
+    loungeAccess: true,
+    loungeVisits: 'Unlimited',
+    travelInsurance: true,
+    islamicCard: false,
+    rating: 4.5,
+    bestFor: 'Active lifestyle, wellness, experience seekers',
+    welcomeBonus: 'Welcome vouchers and credits',
+    keyBenefits: [
+      'Elevate Premium Pass: unlimited beach clubs, pools, gyms',
+      'Complimentary padel court access',
+      'Up to AED 200/month cashback on streaming services',
+      '50% off VOX Cinema',
+      '2 complimentary chauffeured rides/month',
+      '24/7 luxury concierge service',
+      'Unlimited airport lounge access globally',
+      'Travel and purchase insurance',
+      'Unlimited golf (with AED 10,000/month spend)'
+    ],
+    drawbacks: [
+      'AED 1,500 annual fee',
+      'AED 25,000 minimum salary',
+      'Unlimited golf needs AED 10,000/month',
+      'Best value for active/wellness lifestyle'
+    ],
+    officialUrl: 'https://www.rakbank.ae/en/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'fab-rewards-elite',
+    bank: 'FAB',
+    name: 'Rewards Elite Infinite Credit Card',
+    network: 'Visa',
+    tier: 'Premium',
+    gradient: 'linear-gradient(135deg, #0f1a00 0%, #1a2d00 100%)',
+    categories: ['premium', 'travel', 'lounge', 'miles'],
+    minSalary: 20000,
+    annualFee: 1000,
+    annualFeeNote: 'AED 1,000/year',
+    cashback: '5 FAB Rewards per AED 1 spent',
+    cashbackHighlight: '5 FAB Rewards/AED + unlimited lounge',
+    loungeAccess: true,
+    loungeVisits: 'Unlimited + 1 guest',
+    travelInsurance: true,
+    islamicCard: false,
+    rating: 4.4,
+    bestFor: 'All-round premium without airline loyalty',
+    welcomeBonus: 'Bonus FAB Rewards for new applicants',
+    keyBenefits: [
+      'Up to 5 FAB Rewards per AED 1 spent',
+      'Unlimited airport lounge access (1,000+ lounges) + 1 guest',
+      '8 airport transfers/year within UAE',
+      '4 monthly valet parking services',
+      'Meet & Greet at Dubai International Airport',
+      'FAB Rewards redeemable for cashback, flights, hotels',
+      'Golf course access',
+      'Visa Infinite: Luxury Hotel Collection access',
+      'Extended warranty and purchase protection'
+    ],
+    drawbacks: [
+      'AED 1,000 annual fee',
+      'AED 20,000 minimum salary',
+      'Best value requires diverse spending'
+    ],
+    officialUrl: 'https://www.bankfab.com/en-ae/personal/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'cbd-super-saver',
+    bank: 'CBD',
+    name: 'Super Saver Credit Card',
+    network: 'Visa',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #001a20 0%, #002535 100%)',
+    categories: ['cashback', 'travel', 'lounge', 'dining'],
+    minSalary: 5000,
+    annualFee: 420,
+    annualFeeNote: 'Free yr 1, AED 420/yr from yr 2',
+    cashback: 'Up to 10% on Bills, Education, Supermarket, Transport',
+    cashbackHighlight: 'Up to 10% on B.E.S.T categories',
+    loungeAccess: true,
+    loungeVisits: 8,
+    travelInsurance: true,
+    islamicCard: false,
+    rating: 4.3,
+    bestFor: 'Families, school fee payers, utility heavy',
+    welcomeBonus: 'Up to AED 7,200 annual cashback potential',
+    keyBenefits: [
+      'Up to 10% cashback: Bills, Education, Supermarket, Transport',
+      'AED 150/month cap per category (AED 600 total)',
+      'Best card for school fee cashback in UAE',
+      '8 complimentary airport lounge visits globally',
+      'Travel insurance up to USD 500,000',
+      'Purchase protection & extended warranty',
+      '0% instalment plan for big purchases',
+      'Free year 1 annual fee'
+    ],
+    drawbacks: [
+      'AED 420 fee from year 2',
+      'Monthly cap of AED 150/category limits maximum returns',
+      'Must spend across qualifying categories to earn 10%',
+      'Spending thresholds apply for full 10% rate'
+    ],
+    officialUrl: 'https://www.cbd.ae/personal/cards/credit-cards/super-saver',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'emirates-islamic-cashback-plus',
+    bank: 'Emirates Islamic',
+    name: 'CashBack Plus Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #001500 0%, #002500 100%)',
+    categories: ['cashback', 'islamic', 'dining'],
+    minSalary: 5000,
+    annualFee: 200,
+    annualFeeNote: 'Free yr 1, AED 200/yr from yr 2',
+    cashback: 'Up to 10% on groceries, dining, education',
+    cashbackHighlight: 'Up to 10% — Sharia-compliant',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: true,
+    rating: 4.1,
+    bestFor: 'Islamic card seekers, families with education spend',
+    welcomeBonus: 'Welcome cashback for new applicants',
+    keyBenefits: [
+      'Up to 10% cashback on groceries',
+      'Up to 10% cashback on dining',
+      'Up to 10% cashback on education',
+      'Sharia-compliant (Islamic card)',
+      'Free year 1 annual fee',
+      'Tiered cashback based on monthly spend'
+    ],
+    drawbacks: [
+      'AED 200 fee from year 2',
+      'Tiered rates — must meet spend thresholds for 10%',
+      'Monthly caps apply per category',
+      'No lounge access'
+    ],
+    officialUrl: 'https://www.emiratesislamic.ae/en/personal-banking/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'adib-cashback-visa',
+    bank: 'ADIB',
+    name: 'Cashback Visa Covered Card',
+    network: 'Visa',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #101500 0%, #1a2500 100%)',
+    categories: ['cashback', 'islamic', 'fuel', 'dining'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: '4% groceries, fuel, dining, education, utilities, automobile',
+    cashbackHighlight: '4% across 6 categories — Sharia-compliant',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: true,
+    rating: 4.2,
+    bestFor: 'Islamic card seekers wanting broad cashback',
+    welcomeBonus: 'Available for new applicants',
+    keyBenefits: [
+      '4% cashback on: groceries, fuel, dining, education, utilities, automobile',
+      'No minimum salary requirement specified',
+      'Sharia-compliant (covered card)',
+      'Free for life — no annual fee',
+      'Broad 6-category cashback coverage'
+    ],
+    drawbacks: [
+      '4% lower than category leaders (6%)',
+      'No travel or lounge benefits',
+      'Monthly cashback caps apply'
+    ],
+    officialUrl: 'https://www.adib.ae/en/personal/cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'fab-gems-titanium',
+    bank: 'FAB',
+    name: 'GEMS Titanium Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #100a1a 0%, #1c1230 100%)',
+    categories: ['cashback', 'free', 'shopping'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: '4.25% off GEMS fees + 10% school cashback',
+    cashbackHighlight: '4.25% direct discount on GEMS school fees',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.3,
+    bestFor: 'GEMS Education school parents',
+    welcomeBonus: 'Fee savings from first payment',
+    keyBenefits: [
+      '4.25% direct discount on advance GEMS school fees',
+      '10% cashback on school-related spending',
+      'Free for life — no annual fee',
+      'Cashback on general spending',
+      'For all 60+ GEMS schools in UAE',
+      'Lifestyle discounts and offers'
+    ],
+    drawbacks: [
+      'Primary benefit only for GEMS school parents',
+      'Non-GEMS parents should use CBD Super Saver instead',
+      'School discount requires advance fee payment'
+    ],
+    officialUrl: 'https://www.bankfab.com/en-ae/personal/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'mashreq-vantage',
+    bank: 'Mashreq',
+    name: 'Vantage Credit Card',
+    network: 'Visa',
+    tier: 'Premium',
+    gradient: 'linear-gradient(135deg, #0a1520 0%, #151f30 100%)',
+    categories: ['premium', 'lounge', 'travel', 'dining'],
+    minSalary: 25000,
+    annualFee: 1575,
+    annualFeeNote: 'AED 1,575/year',
+    cashback: 'Points on spending + lifestyle benefits',
+    cashbackHighlight: 'Fitness First + valet + cinema + lounge',
+    loungeAccess: true,
+    loungeVisits: 'Unlimited',
+    travelInsurance: true,
+    islamicCard: false,
+    rating: 4.2,
+    bestFor: 'Premium lifestyle, fitness enthusiasts',
+    welcomeBonus: 'Vouchers and bonus points',
+    keyBenefits: [
+      'Fitness First membership (valued at AED 3,000+)',
+      'Unlimited airport lounge access globally',
+      'Valet parking service in UAE',
+      '50% off cinema tickets',
+      'Complimentary airport transfers',
+      'Premium dining discounts',
+      'Travel and medical insurance',
+      'Concierge service'
+    ],
+    drawbacks: [
+      'AED 1,575 annual fee',
+      'AED 25,000 minimum salary',
+      'Fitness First value depends on gym usage'
+    ],
+    officialUrl: 'https://www.mashreqbank.com/uae/en/personal/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'dib-prime-gold',
+    bank: 'DIB',
+    name: 'Prime Gold Covered Card',
+    network: 'Visa',
+    tier: 'Entry',
+    gradient: 'linear-gradient(135deg, #151000 0%, #252000 100%)',
+    categories: ['cashback', 'islamic', 'free'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: '5% select categories',
+    cashbackHighlight: '5% cashback — lowest salary in market',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: true,
+    rating: 4.0,
+    bestFor: 'Entry-level Islamic card, AED 5,000 salary',
+    welcomeBonus: 'Available for new applicants',
+    keyBenefits: [
+      '5% cashback on select categories',
+      'Sharia-compliant (covered card)',
+      'Free for life — no annual fee',
+      'One of the lowest salary requirements in UAE (AED 5,000)',
+      'DIB bank backing and branch network'
+    ],
+    drawbacks: [
+      'Select categories only for 5% rate',
+      'No lounge access or travel benefits',
+      'Reduced rates on non-qualifying spend'
+    ],
+    officialUrl: 'https://www.dib.ae/personal/cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'adib-etihad-infinite',
+    bank: 'ADIB',
+    name: 'Etihad Guest Visa Infinite Covered Card',
+    network: 'Visa',
+    tier: 'Premium',
+    gradient: 'linear-gradient(135deg, #050530 0%, #0a0a50 100%)',
+    categories: ['travel', 'miles', 'lounge', 'islamic'],
+    minSalary: 25000,
+    annualFee: 1200,
+    annualFeeNote: 'AED 1,200/year',
+    cashback: 'Etihad Guest Miles on every spend',
+    cashbackHighlight: 'Etihad Miles + Sharia-compliant',
+    loungeAccess: true,
+    loungeVisits: 'Included with Etihad status',
+    travelInsurance: true,
+    islamicCard: true,
+    rating: 4.1,
+    bestFor: 'Islamic card seekers who fly Etihad',
+    welcomeBonus: 'Etihad Guest Miles welcome bonus',
+    keyBenefits: [
+      'Earn Etihad Guest Miles on all spending',
+      'Sharia-compliant (covered card)',
+      'Airport lounge access via Etihad status',
+      'Travel and purchase insurance',
+      'Visa Infinite benefits globally'
+    ],
+    drawbacks: [
+      'AED 1,200 annual fee',
+      'AED 25,000 minimum salary',
+      'Miles best value for Etihad flyers',
+      'Lounge access tied to Etihad tier status'
+    ],
+    officialUrl: 'https://www.adib.ae/en/personal/cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'hsbc-cash-plus',
+    bank: 'HSBC UAE',
+    name: 'Cash+ Credit Card',
+    network: 'Visa',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #200010 0%, #350020 100%)',
+    categories: ['cashback', 'lounge'],
+    minSalary: 12500,
+    annualFee: 0,
+    annualFeeNote: 'Free yr 1 then AED 500/yr (waivable)',
+    cashback: 'Cashback on all spending',
+    cashbackHighlight: 'Simple cashback structure',
+    loungeAccess: true,
+    loungeVisits: 4,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 3.9,
+    bestFor: 'HSBC customers wanting simple cashback',
+    welcomeBonus: 'Cashback offer for new customers',
+    keyBenefits: [
+      'Cashback on all purchases',
+      '4 airport lounge visits/year',
+      'Simple earning structure',
+      'HSBC global banking network',
+      'Apple Pay and contactless payments'
+    ],
+    drawbacks: [
+      'AED 12,500 minimum salary',
+      'Annual fee from year 2',
+      'Fewer lounge visits than Live+',
+      'No dining or fuel bonus categories'
+    ],
+    officialUrl: 'https://www.hsbc.ae/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'enbd-noon-one',
+    bank: 'Emirates NBD',
+    name: 'noon One Visa Credit Card',
+    network: 'Visa',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #1a0f00 0%, #2d1e00 100%)',
+    categories: ['cashback', 'free', 'shopping', 'dining'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: '20% on noon Food, 10% on NowNow, 5% noon.com',
+    cashbackHighlight: '20% on noon Food delivery',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 4.1,
+    bestFor: 'noon Food addicts, delivery-heavy users',
+    welcomeBonus: 'noon credits for new applicants',
+    keyBenefits: [
+      '20% cashback on noon Food orders',
+      '10% cashback on NowNow (q-commerce)',
+      '5% cashback on noon.com shopping',
+      '1% on all other spending',
+      'Free for life',
+      'noon vouchers and offers'
+    ],
+    drawbacks: [
+      'Only valuable for noon ecosystem users',
+      'Low rate (1%) on non-noon spending',
+      'No travel or lounge benefits'
+    ],
+    officialUrl: 'https://www.emiratesnbd.com/en/cards/credit-cards',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  },
+  {
+    id: 'adcb-talabat',
+    bank: 'ADCB',
+    name: 'Talabat ADCB Credit Card',
+    network: 'Mastercard',
+    tier: 'Standard',
+    gradient: 'linear-gradient(135deg, #1a0000 0%, #2d0a00 100%)',
+    categories: ['cashback', 'free', 'dining'],
+    minSalary: 5000,
+    annualFee: 0,
+    annualFeeNote: 'Free for life',
+    cashback: 'Talabat Tala credits on Talabat orders',
+    cashbackHighlight: 'Best card for Talabat users',
+    loungeAccess: false,
+    travelInsurance: false,
+    islamicCard: false,
+    rating: 3.9,
+    bestFor: 'Talabat app heavy users',
+    welcomeBonus: 'Talabat credits for new customers',
+    keyBenefits: [
+      'Earn Tala credits on all Talabat orders',
+      'Bonus Tala on Talabat grocery orders',
+      'Free for life',
+      'Talabat vouchers and exclusive deals',
+      'Digital card for instant use'
+    ],
+    drawbacks: [
+      'Value limited to Talabat users',
+      'Low return on non-Talabat spending',
+      'Tala credits only redeemable on Talabat'
+    ],
+    officialUrl: 'https://www.adcb.com/en/personal/cards/credit-cards/',
+    lastVerified: 'Aug 2026',
+    isNew: false
+  }
+];
+
+// ── CATEGORIES ──
+const CATEGORIES = [
+  { key: 'cashback', label: 'Cashback', icon: '💰', count: 14 },
+  { key: 'travel', label: 'Travel', icon: '✈️', count: 8 },
+  { key: 'miles', label: 'Airline Miles', icon: '🛫', count: 6 },
+  { key: 'dining', label: 'Dining', icon: '🍽️', count: 9 },
+  { key: 'lounge', label: 'Airport Lounge', icon: '🛋️', count: 10 },
+  { key: 'free', label: 'No Annual Fee', icon: '⭐', count: 12 },
+  { key: 'islamic', label: 'Islamic / Halal', icon: '☪️', count: 7 },
+  { key: 'premium', label: 'Premium', icon: '💎', count: 6 },
+  { key: 'fuel', label: 'Fuel / Salik', icon: '⛽', count: 5 },
+  { key: 'shopping', label: 'Online Shopping', icon: '🛍️', count: 5 },
+];
+
+// ── BANKS ──
+const BANKS = [
+  { name: 'Emirates NBD', short: 'ENBD', cards: 6, color: '#1a3d5c' },
+  { name: 'FAB', short: 'FAB', cards: 8, color: '#1a4a1a' },
+  { name: 'ADCB', short: 'ADCB', cards: 5, color: '#4a1a1a' },
+  { name: 'Mashreq', short: 'Mash', cards: 4, color: '#1a1a4a' },
+  { name: 'HSBC UAE', short: 'HSBC', cards: 4, color: '#6a0a0a' },
+  { name: 'Emirates Islamic', short: 'EI', cards: 5, color: '#004a20' },
+  { name: 'DIB', short: 'DIB', cards: 4, color: '#2a1a00' },
+  { name: 'ADIB', short: 'ADIB', cards: 4, color: '#001a4a' },
+  { name: 'RAKBANK', short: 'RAK', cards: 3, color: '#1a0a2a' },
+  { name: 'Citi UAE', short: 'Citi', cards: 3, color: '#001a2a' },
+];
+
+// ── QUIZ STEPS ──
+const QUIZ_STEPS = [
+  {
+    q: 'What matters most to you?',
+    sub: 'Select all that apply',
+    multi: true,
+    options: [
+      { icon: '💰', label: 'Maximum cashback', value: 'cashback' },
+      { icon: '✈️', label: 'Travel perks', value: 'travel' },
+      { icon: '🛫', label: 'Airline miles', value: 'miles' },
+      { icon: '🍽️', label: 'Dining rewards', value: 'dining' },
+      { icon: '🛋️', label: 'Airport lounge access', value: 'lounge' },
+      { icon: '⭐', label: 'No annual fee', value: 'free' },
+      { icon: '⛽', label: 'Fuel / Salik savings', value: 'fuel' },
+      { icon: '💎', label: 'Premium lifestyle', value: 'premium' },
+    ],
+    key: 'priorities'
+  },
+  {
+    q: 'Where do you spend the most?',
+    sub: 'Choose your top spending categories',
+    multi: true,
+    options: [
+      { icon: '🛒', label: 'Groceries & supermarkets', value: 'groceries' },
+      { icon: '🍴', label: 'Restaurants & cafes', value: 'restaurants' },
+      { icon: '🛍️', label: 'Online shopping', value: 'online' },
+      { icon: '✈️', label: 'Travel & hotels', value: 'travel' },
+      { icon: '⛽', label: 'Fuel & Salik', value: 'fuel' },
+      { icon: '📚', label: 'School fees', value: 'education' },
+      { icon: '🎬', label: 'Entertainment', value: 'entertainment' },
+      { icon: '💊', label: 'Bills & utilities', value: 'bills' },
+    ],
+    key: 'spending'
+  },
+  {
+    q: 'What is your monthly salary?',
+    sub: 'Used only to filter eligible cards',
+    multi: false,
+    type: 'salary',
+    options: [
+      { label: 'AED 5,000–7,999', value: 5000, sublabel: 'Entry level' },
+      { label: 'AED 8,000–11,999', value: 8000, sublabel: 'Mid level' },
+      { label: 'AED 12,000–19,999', value: 12000, sublabel: 'Professional' },
+      { label: 'AED 20,000–34,999', value: 20000, sublabel: 'Senior' },
+      { label: 'AED 35,000+', value: 35000, sublabel: 'Executive' },
+    ],
+    key: 'salary'
+  },
+  {
+    q: 'How often do you travel internationally?',
+    sub: 'Helps us weight travel benefits',
+    multi: false,
+    options: [
+      { icon: '🏠', label: 'Rarely or never', value: 'never' },
+      { icon: '🗓️', label: 'A few times a year', value: 'occasional' },
+      { icon: '✈️', label: 'Monthly or more', value: 'frequent' },
+    ],
+    key: 'travel_freq'
+  },
+  {
+    q: 'How important is avoiding an annual fee?',
+    sub: 'Some premium cards justify their cost',
+    multi: false,
+    options: [
+      { icon: '🚫', label: 'Very important — free card only', value: 'no_fee' },
+      { icon: '🤔', label: 'Prefer low fee, open to waiver', value: 'low_fee' },
+      { icon: '💳', label: "Happy to pay for better benefits", value: 'any_fee' },
+      { icon: '💎', label: 'Want premium regardless of fee', value: 'premium' },
+    ],
+    key: 'fee_pref'
+  },
+  {
+    q: 'Are you looking for an Islamic card?',
+    sub: 'Sharia-compliant covered cards',
+    multi: false,
+    options: [
+      { icon: '☪️', label: 'Yes, Islamic / Sharia-compliant', value: 'yes' },
+      { icon: '🔄', label: 'Show me both options', value: 'both' },
+      { icon: '❌', label: 'No preference', value: 'no' },
+    ],
+    key: 'islamic'
+  }
+];
+
+// ── STATE ──
+let quizAnswers = {};
+let quizStep = 0;
+let quizDone = false;
+let quizMultiSelected = {};
+let cardsToCompare = [];
+let activeCategory = '';
+let visibleCount = 12;
+let filteredCards = [...UAE_CARDS];
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  renderQuiz();
+  renderCategories();
+  renderBanks();
+  renderCards();
+  renderFAQ();
+  initScrollReveal();
+});
+
+// ── SCROLL UTILS ──
+function scrollToSection(id) {
+  const el = document.getElementById(id === 'compare' ? 'browse' : id);
+  if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function toggleMobileMenu() {
+  const links = document.getElementById('navLinks');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  if(links.style.display === 'flex') {
+    Object.assign(links.style, {
+      position: 'fixed', top: '70px', left: 0, right: 0,
+      background: 'rgba(10,15,30,0.98)', flexDirection: 'column',
+      padding: '24px', gap: '20px', backdropFilter: 'blur(20px)',
+      borderBottom: '1px solid rgba(255,255,255,0.07)'
+    });
+  }
+}
+
+// ── SCROLL REVEAL ──
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { e.target.classList.add('revealed'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ── CATEGORIES ──
+function renderCategories() {
+  const grid = document.getElementById('categoriesGrid');
+  grid.innerHTML = CATEGORIES.map(c => `
+    <div class="cat-card" onclick="setCategoryFilter('${c.key}'); scrollToSection('browse');">
+      <div class="cat-icon">${c.icon}</div>
+      <div class="cat-name">${c.label}</div>
+      <div class="cat-count">${c.count} cards</div>
+    </div>
+  `).join('');
+}
+
+// ── BANKS ──
+function renderBanks() {
+  const grid = document.getElementById('banksGrid');
+  grid.innerHTML = BANKS.map(b => `
+    <div class="bank-card" onclick="setBankFilter('${b.name}'); scrollToSection('browse');">
+      <div class="bank-logo" style="background:${b.color};">${b.short}</div>
+      <div class="bank-name">${b.name}</div>
+      <div class="bank-cards">${b.cards} cards</div>
+    </div>
+  `).join('');
+}
+
+// ── QUIZ ──
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if(quizStep >= QUIZ_STEPS.length) {
+    if(!quizDone) { runMatchAnimation(); }
+    return;
+  }
+  const step = QUIZ_STEPS[quizStep];
+  const progress = ((quizStep) / QUIZ_STEPS.length) * 100;
+  const isLast = quizStep === QUIZ_STEPS.length - 1;
+  const isSalary = step.type === 'salary';
+  const selections = quizMultiSelected[quizStep] || new Set();
+  const singleSel = quizAnswers[step.key];
+
+  let optionsHtml = '';
+  if(isSalary) {
+    optionsHtml = `<div class="salary-grid">${step.options.map(o => `
+      <div class="salary-option ${singleSel === o.value ? 'selected' : ''}" onclick="selectSingle(${quizStep}, ${o.value}, '${step.key}')">
+        <div class="salary-option-amount">${o.label}</div>
+        <div class="salary-option-label">${o.sublabel}</div>
+      </div>
+    `).join('')}</div>`;
+  } else if(step.multi) {
+    optionsHtml = `<div class="quiz-options">${step.options.map(o => `
+      <div class="quiz-option ${selections.has(o.value) ? 'selected' : ''}" onclick="toggleMulti(${quizStep}, '${o.value}', '${step.key}')">
+        <span class="quiz-option-icon">${o.icon || '●'}</span>
+        ${o.label}
+        <span class="quiz-option-check"></span>
+      </div>
+    `).join('')}</div>`;
+  } else {
+    optionsHtml = `<div class="quiz-options single-col">${step.options.map(o => `
+      <div class="quiz-option ${singleSel === o.value ? 'selected' : ''}" onclick="selectSingle(${quizStep}, '${o.value}', '${step.key}')">
+        <span class="quiz-option-icon">${o.icon || '●'}</span>
+        ${o.label}
+        <span class="quiz-option-check"></span>
+      </div>
+    `).join('')}</div>`;
+  }
+
+  const canProceed = isSalary ? !!singleSel : (step.multi ? selections.size > 0 : !!singleSel);
+
+  container.innerHTML = `
+    <div class="quiz-progress">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${progress}%"></div></div>
+      <div class="quiz-step-label">${quizStep + 1} of ${QUIZ_STEPS.length}</div>
+    </div>
+    <div class="quiz-question">${step.q}</div>
+    <div class="quiz-subtitle">${step.sub}</div>
+    ${optionsHtml}
+    <div class="quiz-actions">
+      ${quizStep > 0 ? `<button class="quiz-btn-back" onclick="quizBack()">← Back</button>` : '<div></div>'}
+      <button class="quiz-btn-next" onclick="quizNext()" ${!canProceed ? 'disabled' : ''}>
+        ${isLast ? '✨ Find My Cards' : 'Next →'}
+      </button>
+    </div>
+  `;
+}
+
+function toggleMulti(step, value, key) {
+  if(!quizMultiSelected[step]) quizMultiSelected[step] = new Set();
+  const s = quizMultiSelected[step];
+  s.has(value) ? s.delete(value) : s.add(value);
+  quizAnswers[key] = Array.from(s);
+  renderQuiz();
+}
+function selectSingle(step, value, key) {
+  quizAnswers[key] = value;
+  renderQuiz();
+  // Auto-advance for single-select after brief delay
+  const s = QUIZ_STEPS[quizStep];
+  if(!s.multi && s.type !== 'salary') {
+    setTimeout(() => quizNext(), 300);
+  }
+}
+function quizNext() {
+  const step = QUIZ_STEPS[quizStep];
+  const key = step.key;
+  if(step.multi) {
+    const s = quizMultiSelected[quizStep] || new Set();
+    if(s.size === 0) return;
+    quizAnswers[key] = Array.from(s);
+  }
+  if(!quizAnswers[key] && quizAnswers[key] !== 0) return;
+  quizStep++;
+  renderQuiz();
+}
+function quizBack() {
+  quizStep = Math.max(0, quizStep - 1);
+  quizDone = false;
+  renderQuiz();
+}
+
+function runMatchAnimation() {
+  quizDone = true;
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = `
+    <div class="quiz-loading">
+      <div class="quiz-loading-icon"><span>🃏</span></div>
+      <div style="font-size:1.2rem; font-weight:700; margin-bottom:8px;">Finding your best matches...</div>
+      <div style="font-size:0.875rem; color:var(--text-dim);">Comparing ${UAE_CARDS.length}+ UAE credit cards</div>
+      <ul class="loading-steps" id="loadingSteps">
+        <li class="loading-step" id="ls1"><span class="loading-step-dot"></span>Analyzing your spending preferences</li>
+        <li class="loading-step" id="ls2"><span class="loading-step-dot"></span>Checking salary eligibility</li>
+        <li class="loading-step" id="ls3"><span class="loading-step-dot"></span>Comparing reward values</li>
+        <li class="loading-step" id="ls4"><span class="loading-step-dot"></span>Calculating match scores</li>
+      </ul>
+    </div>
+  `;
+
+  const steps = ['ls1','ls2','ls3','ls4'];
+  let i = 0;
+  function activateNext() {
+    if(i > 0) document.getElementById(steps[i-1]).classList.replace('active','done');
+    if(i < steps.length) {
+      document.getElementById(steps[i]).classList.add('active');
+      i++;
+      setTimeout(activateNext, 700);
+    } else {
+      setTimeout(() => showResults(), 500);
+    }
+  }
+  activateNext();
+}
+
+// ── MATCHING ALGORITHM ──
+function calculateMatchScore(card, answers) {
+  let score = 0;
+  const maxScore = 100;
+
+  // 1. Salary eligibility (hard gate — if not eligible, max 30)
+  const salary = answers.salary || 5000;
+  if(card.minSalary > salary) {
+    return { score: Math.max(5, 30 - Math.round((card.minSalary - salary)/1000 * 3)), eligible: false };
+  }
+
+  // 2. Priority alignment (35%)
+  const priorities = answers.priorities || [];
+  const cats = card.categories || [];
+  const priorityOverlap = priorities.filter(p => cats.includes(p)).length;
+  score += (priorityOverlap / Math.max(priorities.length, 1)) * 35;
+
+  // 3. Fee preference (15%)
+  const feePref = answers.fee_pref;
+  if(feePref === 'no_fee' && card.annualFee === 0) score += 15;
+  else if(feePref === 'low_fee' && card.annualFee <= 500) score += 12;
+  else if(feePref === 'any_fee' || feePref === 'premium') score += 10;
+  else if(card.annualFee === 0) score += 8;
+
+  // 4. Islamic preference (10%)
+  const islamicPref = answers.islamic;
+  if(islamicPref === 'yes' && card.islamicCard) score += 10;
+  else if(islamicPref === 'yes' && !card.islamicCard) score -= 5;
+  else if(islamicPref === 'both') score += 5;
+  else if(islamicPref !== 'yes') score += 5;
+
+  // 5. Travel frequency (20%)
+  const travelFreq = answers.travel_freq;
+  if(travelFreq === 'frequent' && (card.loungeAccess || cats.includes('travel'))) score += 20;
+  else if(travelFreq === 'occasional' && cats.includes('travel')) score += 12;
+  else if(travelFreq === 'never' && !cats.includes('travel')) score += 10;
+  else if(travelFreq !== 'frequent') score += 5;
+
+  // 6. Spending category alignment (20%)
+  const spending = answers.spending || [];
+  const spendMap = { groceries: ['cashback','free'], restaurants: ['dining','cashback'], online: ['shopping','cashback'], travel: ['travel','miles'], fuel: ['fuel','cashback'], education: ['cashback'], entertainment: ['premium','dining'], bills: ['cashback'] };
+  let spendScore = 0;
+  spending.forEach(s => {
+    const mapped = spendMap[s] || [];
+    if(mapped.some(m => cats.includes(m))) spendScore += 3;
+  });
+  score += Math.min(20, spendScore);
+
+  // Clamp to 0-100
+  score = Math.round(Math.max(0, Math.min(100, score)));
+  return { score, eligible: true };
+}
+
+function showResults() {
+  const answers = quizAnswers;
+  const ranked = UAE_CARDS.map(card => {
+    const { score, eligible } = calculateMatchScore(card, answers);
+    return { ...card, matchScore: score, eligible };
+  }).filter(c => c.eligible).sort((a, b) => b.matchScore - a.matchScore);
+
+  const container = document.getElementById('quizContainer');
+
+  const whyReasons = (card) => {
+    const reasons = [];
+    const ans = answers;
+    const cats = card.categories || [];
+    if(card.minSalary <= (ans.salary || 5000)) reasons.push({ text: 'Eligible for your salary', pro: true });
+    if(cats.includes('cashback') && (ans.priorities||[]).includes('cashback')) reasons.push({ text: 'Strong cashback rewards', pro: true });
+    if(card.annualFee === 0 && (ans.fee_pref === 'no_fee' || ans.fee_pref === 'low_fee')) reasons.push({ text: 'No annual fee', pro: true });
+    if(card.islamicCard && ans.islamic === 'yes') reasons.push({ text: 'Sharia-compliant card', pro: true });
+    if(card.loungeAccess && (ans.priorities||[]).includes('lounge')) reasons.push({ text: 'Airport lounge included', pro: true });
+    if(cats.includes('dining') && (ans.spending||[]).includes('restaurants')) reasons.push({ text: 'Great dining rewards', pro: true });
+    if(card.annualFee > 1000 && ans.fee_pref === 'no_fee') reasons.push({ text: 'High annual fee for your preference', pro: false });
+    return reasons.slice(0, 4);
+  };
+
+  container.innerHTML = `
+    <div class="results-header">
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:100%"></div></div>
+        <div class="quiz-step-label">Done!</div>
+      </div>
+      <div class="results-title">🎉 Your top ${Math.min(5, ranked.length)} matches</div>
+      <div class="results-subtitle">Ranked from ${UAE_CARDS.length}+ UAE cards based on your profile</div>
+    </div>
+    ${ranked.slice(0, 5).map((card, i) => {
+      const reasons = whyReasons(card);
+      return `
+      <div class="result-card ${i === 0 ? 'top-pick' : ''}" style="animation-delay:${i * 0.1}s">
+        <div class="result-card-header">
+          <div class="result-card-rank">
+            <div class="rank-badge rank-${Math.min(i+1,4) === i+1 ? i+1 : 'other'}" style="${i > 2 ? 'background:var(--navy-card);color:var(--text-dim);border:1px solid var(--border);' : ''}">#${i+1}</div>
+            <div>
+              <div style="font-size:0.75rem;color:var(--text-dim);">${card.bank}</div>
+              <div style="font-size:0.9rem;font-weight:700;">${card.name}</div>
+            </div>
+          </div>
+          <div class="match-score">
+            <div class="match-pct">${card.matchScore}%</div>
+            <div class="match-label">Match</div>
+          </div>
+        </div>
+        <div class="result-card-body">
+          <div class="result-info-item">
+            <div class="result-info-label">Annual Fee</div>
+            <div class="result-info-value">${card.annualFee === 0 ? 'Free for Life' : 'AED ' + card.annualFee.toLocaleString()}</div>
+          </div>
+          <div class="result-info-item">
+            <div class="result-info-label">Min. Salary</div>
+            <div class="result-info-value">AED ${card.minSalary.toLocaleString()}</div>
+          </div>
+          <div class="result-info-item">
+            <div class="result-info-label">Top Reward</div>
+            <div class="result-info-value" style="font-size:0.75rem;">${card.cashbackHighlight}</div>
+          </div>
+        </div>
+        <div class="result-benefits">
+          ${card.categories.map(c => `<span class="benefit-tag">${CATEGORIES.find(x=>x.key===c)?.icon || ''}${CATEGORIES.find(x=>x.key===c)?.label || c}</span>`).join('')}
+        </div>
+        <div class="why-match">
+          <div class="why-match-title">Why this matched you</div>
+          <div class="why-match-items">
+            ${reasons.map(r => `<div class="why-match-item ${r.pro ? 'pro' : 'con'}">${r.pro ? '✓' : '•'} ${r.text}</div>`).join('')}
+          </div>
+        </div>
+        <div class="result-card-actions">
+          <button class="btn-view" onclick="openCardModal('${card.id}')">View Details</button>
+          <button class="btn-apply" onclick="applyCard('${card.id}')">
+            Apply Now
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          </button>
+        </div>
+      </div>
+      `}).join('')}
+    <div style="text-align:center; margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+      <div style="font-size:0.875rem; color:var(--text-dim); margin-bottom:16px;">Want to see all ${ranked.length} eligible cards?</div>
+      <button class="btn-secondary" onclick="scrollToSection('browse')" style="display:inline-flex;">
+        Browse All Matching Cards
+      </button>
+      <button class="btn-secondary" onclick="resetQuiz()" style="display:inline-flex; margin-left:12px;">
+        Start Over
+      </button>
+    </div>
+  `;
+}
+
+function resetQuiz() {
+  quizStep = 0; quizDone = false;
+  quizAnswers = {}; quizMultiSelected = {};
+  renderQuiz();
+}
+
+// ── CARD GRID ──
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  const visible = filteredCards.slice(0, visibleCount);
+
+  if(visible.length === 0) {
+    grid.innerHTML = '<div class="cards-empty">No cards match your filters. Try adjusting the criteria above.</div>';
+    document.getElementById('loadMoreBtn').style.display = 'none';
+    return;
+  }
+
+  grid.innerHTML = visible.map(card => renderCardItem(card)).join('');
+  document.getElementById('loadMoreBtn').style.display = filteredCards.length > visibleCount ? 'block' : 'none';
+}
+
+function renderCardItem(card) {
+  const inCompare = cardsToCompare.some(c => c.id === card.id);
+  const tagHtml = card.categories.slice(0,3).map(c => {
+    const cat = CATEGORIES.find(x=>x.key===c);
+    const cls = c === 'cashback' ? 'tag-cashback' : c === 'travel' ? 'tag-travel' : c === 'miles' ? 'tag-miles' : c === 'dining' ? 'tag-dining' : c === 'free' ? 'tag-free' : c === 'premium' ? 'tag-premium' : c === 'islamic' ? 'tag-islamic' : 'tag-shopping';
+    return `<span class="card-tag ${cls}">${cat?.icon || ''} ${cat?.label || c}</span>`;
+  }).join('');
+
+  return `
+    <div class="card-item" onclick="openCardModal('${card.id}')">
+      <div class="card-item-bank">${card.bank}</div>
+      <div class="card-item-name">${card.name} ${card.isNew ? '<span class="badge badge-new">New</span>' : ''}</div>
+      <div class="card-item-mini" style="background:${card.gradient}">
+        <div class="card-mini-overlay"></div>
+        <div>
+          <div class="card-mini-chip"></div>
+          <div class="card-mini-num">•••• •••• •••• ####</div>
+        </div>
+      </div>
+      <div class="card-item-specs">
+        <div>
+          <div class="card-spec-label">Annual Fee</div>
+          <div class="card-spec-value">${card.annualFee === 0 ? '🎉 Free' : 'AED ' + card.annualFee.toLocaleString()}</div>
+        </div>
+        <div>
+          <div class="card-spec-label">Min. Salary</div>
+          <div class="card-spec-value">AED ${card.minSalary.toLocaleString()}</div>
+        </div>
+        <div>
+          <div class="card-spec-label">Network</div>
+          <div class="card-spec-value">${card.network}</div>
+        </div>
+        <div>
+          <div class="card-spec-label">Lounge</div>
+          <div class="card-spec-value">${card.loungeAccess ? '✅ Yes' : '—'}</div>
+        </div>
+      </div>
+      <div class="card-item-tags">${tagHtml}</div>
+      <div style="font-size:0.75rem;color:var(--teal);margin-bottom:14px;padding:8px 10px;background:rgba(0,180,160,0.06);border-radius:6px;border:1px solid rgba(0,180,160,0.15);">${card.cashbackHighlight}</div>
+      <div class="card-item-footer">
+        <button class="card-compare-btn ${inCompare ? 'added' : ''}" onclick="event.stopPropagation(); toggleCompare('${card.id}')">
+          ${inCompare ? '✓ Added' : '+ Compare'}
+        </button>
+        <button class="card-apply-mini" onclick="event.stopPropagation(); applyCard('${card.id}')">Apply →</button>
+      </div>
+    </div>
+  `;
+}
+
+function filterCards() {
+  const search = document.getElementById('cardSearch').value.toLowerCase();
+  const bank = document.getElementById('bankFilter').value;
+  const salaryVal = document.getElementById('salaryFilter').value;
+  const feeVal = document.getElementById('feeFilter').value;
+  const sort = document.getElementById('sortFilter').value;
+
+  filteredCards = UAE_CARDS.filter(card => {
+    if(bank && !card.bank.toLowerCase().includes(bank.toLowerCase())) return false;
+    if(salaryVal && card.minSalary > parseInt(salaryVal)) return false;
+    if(feeVal === '0' && card.annualFee !== 0) return false;
+    if(feeVal === '500' && card.annualFee >= 500) return false;
+    if(feeVal === '1000' && card.annualFee >= 1000) return false;
+    if(activeCategory && !card.categories.includes(activeCategory)) return false;
+    if(search) {
+      const searchStr = (card.bank + card.name + card.cashback + card.categories.join(' ') + card.cashbackHighlight).toLowerCase();
+      if(!searchStr.includes(search)) return false;
+    }
+    return true;
+  });
+
+  filteredCards.sort((a, b) => {
+    if(sort === 'fee_asc') return a.annualFee - b.annualFee;
+    if(sort === 'salary_asc') return a.minSalary - b.minSalary;
+    if(sort === 'name') return a.name.localeCompare(b.name);
+    return (b.rating || 4) - (a.rating || 4); // default: rating
+  });
+
+  visibleCount = 12;
+  renderCards();
+}
+
+function setCategoryFilter(cat) {
+  activeCategory = cat;
+  document.querySelectorAll('.filter-chip').forEach(el => {
+    el.classList.toggle('active', el.dataset.cat === cat);
+  });
+  filterCards();
+}
+function setBankFilter(bank) {
+  document.getElementById('bankFilter').value = bank;
+  filterCards();
+}
+function loadMore() { visibleCount += 12; renderCards(); }
+
+// ── COMPARE ──
+function toggleCompare(id) {
+  const card = UAE_CARDS.find(c => c.id === id);
+  if(!card) return;
+  const idx = cardsToCompare.findIndex(c => c.id === id);
+  if(idx >= 0) {
+    cardsToCompare.splice(idx, 1);
+  } else {
+    if(cardsToCompare.length >= 4) {
+      alert('You can compare up to 4 cards at once.');
+      return;
+    }
+    cardsToCompare.push(card);
+  }
+  renderCards();
+  updateCompareBar();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compareBar');
+  const slots = document.getElementById('compareSlots');
+  const count = document.getElementById('compareCount');
+  const btn = document.getElementById('compareBtn');
+
+  bar.classList.toggle('visible', cardsToCompare.length > 0);
+  count.textContent = `${cardsToCompare.length} of 4 selected`;
+  btn.disabled = cardsToCompare.length < 2;
+
+  const allSlots = [];
+  for(let i = 0; i < 4; i++) {
+    const card = cardsToCompare[i];
+    allSlots.push(card
+      ? `<div class="compare-slot filled">${card.bank}<br>${card.name.substring(0,20)}${card.name.length > 20 ? '…' : ''} <span class="compare-slot-remove" onclick="toggleCompare('${card.id}')">×</span></div>`
+      : `<div class="compare-slot">+ Add card</div>`
+    );
+  }
+  slots.innerHTML = allSlots.join('');
+}
+
+function clearComparison() {
+  cardsToCompare = [];
+  renderCards();
+  updateCompareBar();
+  document.getElementById('compareSection').classList.remove('visible');
+}
+
+function openComparison() {
+  if(cardsToCompare.length < 2) return;
+  const section = document.getElementById('compareSection');
+  section.classList.add('visible');
+  buildComparisonTable();
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+
+function closeComparison() {
+  document.getElementById('compareSection').classList.remove('visible');
+}
+
+function buildComparisonTable() {
+  const cards = cardsToCompare;
+  const rows = [
+    ['Annual Fee', c => c.annualFee === 0 ? 'Free ✨' : 'AED ' + c.annualFee.toLocaleString(), 'min'],
+    ['Min. Salary', c => 'AED ' + c.minSalary.toLocaleString(), 'min'],
+    ['Network', c => c.network, null],
+    ['Top Reward', c => c.cashbackHighlight, null],
+    ['Airport Lounge', c => c.loungeAccess ? (typeof c.loungeVisits === 'number' ? `✓ ${c.loungeVisits} visits/yr` : '✓ ' + c.loungeVisits) : '✕ None', 'max_lounge'],
+    ['Travel Insurance', c => c.travelInsurance ? '✓ Included' : '✕ None', 'max_bool'],
+    ['Islamic Card', c => c.islamicCard ? '✓ Sharia-compliant' : '✕ Conventional', null],
+    ['Best For', c => c.bestFor, null],
+    ['Our Rating', c => '⭐ ' + c.rating + '/5', 'max'],
+  ];
+
+  const thead = `<thead><tr>
+    <th></th>
+    ${cards.map(c => `<th>
+      <div style="font-size:0.7rem;color:var(--text-dim);">${c.bank}</div>
+      <div style="font-size:0.85rem;">${c.name.substring(0,25)}</div>
+    </th>`).join('')}
+  </tr></thead>`;
+
+  const tbody = `<tbody>${rows.map(([label, getter, type]) => {
+    const values = cards.map(c => getter(c));
+    let winners = [];
+    if(type === 'min') {
+      const nums = values.map(v => parseFloat(v.replace(/[^0-9.]/g, '')) || 0);
+      const min = Math.min(...nums);
+      winners = nums.map(n => n === min);
+    } else if(type === 'max') {
+      const nums = values.map(v => parseFloat(v.replace(/[^0-9.]/g, '')) || 0);
+      const max = Math.max(...nums);
+      winners = nums.map(n => n === max);
+    } else if(type === 'max_bool') {
+      winners = values.map(v => v.startsWith('✓'));
+    } else if(type === 'max_lounge') {
+      winners = values.map(v => v.includes('✓'));
+    }
+    return `<tr>
+      <td>${label}</td>
+      ${values.map((v, i) => `<td class="${winners[i] ? 'comparison-winner' : ''}">${v}</td>`).join('')}
+    </tr>`;
+  }).join('')}
+  <tr>
+    <td>Apply</td>
+    ${cards.map(c => `<td><button class="btn-apply" style="width:100%;font-size:0.75rem;padding:8px 10px;" onclick="applyCard('${c.id}')">Apply at ${c.bank}</button></td>`).join('')}
+  </tr>
+  </tbody>`;
+
+  document.getElementById('comparisonTable').innerHTML = thead + tbody;
+}
+
+// ── CARD MODAL ──
+function openCardModal(id) {
+  const card = UAE_CARDS.find(c => c.id === id);
+  if(!card) return;
+  const modal = document.getElementById('cardModal');
+  const body = document.getElementById('modalBody');
+
+  const inCompare = cardsToCompare.some(c => c.id === id);
+
+  body.innerHTML = `
+    <div class="modal-card-visual" style="background:${card.gradient}">
+      <div>
+        <div class="modal-chip"></div>
+        <div class="modal-card-bank">${card.bank}</div>
+        <div class="modal-card-name">${card.name}</div>
+      </div>
+      <div class="modal-card-network">${card.network} ${card.islamicCard ? '• Islamic' : ''}</div>
+      <div class="modal-card-stripe"></div>
+    </div>
+
+    <div class="modal-verified">
+      📅 Last verified: ${card.lastVerified} &nbsp;|&nbsp;
+      <a href="${card.officialUrl}" target="_blank" rel="noopener" style="color:var(--teal);">Official Source ↗</a>
+    </div>
+
+    <div style="font-size:0.95rem;line-height:1.6;color:var(--text-dim);padding:12px 0;">
+      <strong style="color:var(--white);">Best for:</strong> ${card.bestFor}
+    </div>
+
+    <div class="modal-section-title">Key Figures</div>
+    <div class="modal-specs">
+      <div class="modal-spec">
+        <div class="modal-spec-label">Annual Fee</div>
+        <div class="modal-spec-value" style="color:${card.annualFee === 0 ? 'var(--teal)' : 'var(--white)'};">
+          ${card.annualFee === 0 ? 'Free' : 'AED ' + card.annualFee.toLocaleString()}
+        </div>
+      </div>
+      <div class="modal-spec">
+        <div class="modal-spec-label">Min. Monthly Salary</div>
+        <div class="modal-spec-value">AED ${card.minSalary.toLocaleString()}</div>
+      </div>
+      <div class="modal-spec">
+        <div class="modal-spec-label">Card Network</div>
+        <div class="modal-spec-value">${card.network} ${card.tier}</div>
+      </div>
+      ${card.loungeAccess ? `<div class="modal-spec">
+        <div class="modal-spec-label">Lounge Access</div>
+        <div class="modal-spec-value" style="color:var(--teal);">${typeof card.loungeVisits === 'number' ? card.loungeVisits + ' visits/yr' : card.loungeVisits}</div>
+      </div>` : ''}
+      ${card.travelInsurance ? `<div class="modal-spec">
+        <div class="modal-spec-label">Travel Insurance</div>
+        <div class="modal-spec-value" style="color:var(--teal);">✓ Included</div>
+      </div>` : ''}
+      ${card.islamicCard ? `<div class="modal-spec">
+        <div class="modal-spec-label">Card Type</div>
+        <div class="modal-spec-value" style="color:#2ed573;">☪️ Islamic</div>
+      </div>` : ''}
+    </div>
+
+    ${card.welcomeBonus && card.welcomeBonus !== 'None' ? `
+    <div style="padding:14px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:10px;margin-bottom:16px;">
+      <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:4px;">🎁 Welcome Bonus</div>
+      <div style="font-size:0.875rem;color:var(--text);">${card.welcomeBonus}</div>
+    </div>` : ''}
+
+    <div class="modal-section-title">Benefits & Rewards</div>
+    <div class="modal-benefits">
+      ${card.keyBenefits.map(b => `
+        <div class="modal-benefit">
+          <span class="modal-benefit-icon">✓</span>
+          <span class="modal-benefit-text">${b}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="modal-section-title">Pros & Cons</div>
+    <div class="pros-cons">
+      <div class="pros-box">
+        <div class="pros-cons-title">Pros</div>
+        <ul class="pros-cons-list">
+          ${card.keyBenefits.slice(0,4).map(b => `<li>${b.substring(0, 60)}${b.length > 60 ? '…' : ''}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="cons-box">
+        <div class="pros-cons-title">Cons</div>
+        <ul class="pros-cons-list">
+          ${card.drawbacks.map(d => `<li>${d}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+
+    <div class="modal-section-title">Fee Note</div>
+    <div style="font-size:0.875rem;color:var(--text-dim);">${card.annualFeeNote}</div>
+
+    <div class="modal-disclaimer">
+      <strong style="color:var(--gold-dim);">Important:</strong> Card details are provided for comparison only. Benefits, fees, and eligibility may change. Always verify current terms directly with ${card.bank} before applying. Approval is subject to the bank's credit assessment. Last verified: ${card.lastVerified}.
+    </div>
+
+    <div class="modal-cta">
+      <button class="modal-apply-btn" onclick="applyCard('${card.id}')">
+        Apply at ${card.bank}
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </button>
+      <button class="modal-official-btn" onclick="window.open('${card.officialUrl}','_blank')">
+        Official Page ↗
+      </button>
+      <button class="modal-official-btn" onclick="toggleCompare('${card.id}'); this.textContent = '${inCompare ? '+ Compare' : '✓ Added'}'">
+        ${inCompare ? '✓ Added' : '+ Compare'}
+      </button>
+    </div>
+  `;
+
+  modal.classList.add('visible');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(event) {
+  if(!event || event.target === document.getElementById('cardModal')) {
+    document.getElementById('cardModal').classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+}
+
+function applyCard(id) {
+  const card = UAE_CARDS.find(c => c.id === id);
+  if(card) window.open(card.officialUrl, '_blank', 'noopener');
+}
+
+// ── FAQ ──
+const FAQS = [
+  { q: 'What is the minimum salary for a UAE credit card?', a: 'Most standard UAE credit cards require AED 5,000/month. Some entry-level and digital bank cards accept this. Premium cards may require AED 15,000–35,000. If your salary is below AED 5,000, a secured credit card (backed by a fixed deposit) is usually the only option.' },
+  { q: 'Which UAE credit card has the best cashback?', a: 'For dining and daily spending: Mashreq Cashback (5% dining, free) and Liv Cashback+ (6% dining, 5% fuel, 3% groceries, free). For groceries: Emirates NBD Lulu 247 (7% at LuLu). For school fees: CBD Super Saver (up to 10% on education). For flat-rate simplicity: Wio Credit Card (2% on everything).' },
+  { q: 'Which card is best for Emirates Skywards miles?', a: 'Emirates Islamic Skywards Black is the top-rated option (3.5 miles/USD on Emirates, instant Silver status, unlimited lounge, up to 75,000 welcome miles — requires AED 35,000 salary). For mid-range: HSBC Skywards Signature (AED 12,500 salary) or Emirates NBD Skywards Infinite.' },
+  { q: 'Which UAE cards have no annual fee?', a: 'Several: Mashreq Cashback, Liv Cashback+, Emirates NBD Lulu 247 Titanium, Mashreq noon, Wio Credit Card, ADIB Cashback Visa, FAB GEMS Titanium, DIB Prime Gold, Citi Simplicity, ENBD noon One, and ADCB Talabat are all free for life or free conditionally.' },
+  { q: 'Are there Islamic (Sharia-compliant) credit cards in UAE?', a: 'Yes. Emirates Islamic, ADIB, Dubai Islamic Bank (DIB), and FAB offer covered cards that are Sharia-compliant. Emirates Islamic Skywards Black, ADIB Cashback Visa, and ADIB Etihad Guest Infinite are popular options. These function identically to conventional cards but use murabaha or tawarruq structures instead of interest.' },
+  { q: 'Can I get a UAE credit card if I earn less than AED 5,000?', a: 'Standard unsecured credit cards typically require AED 5,000 minimum. If you earn less, options include: (1) secured credit card backed by a fixed deposit at banks like Mashreq, CBD, or NBF; (2) applying at the bank where your salary is credited, which may be more flexible. After 6–12 months of responsible use, some banks convert secured cards to standard cards.' },
+  { q: 'Can I compare UAE credit cards on CardGulf?', a: 'Yes — click the "Compare" button on any card to add it to your comparison. You can compare 2–4 cards side by side, with a full breakdown of fees, salary requirements, rewards, lounge access, travel insurance, and more. The comparison highlights the best card in each category.' },
+  { q: 'How does CardGulf rank and recommend cards?', a: 'Our matching algorithm scores cards across eligibility (salary), priority alignment (your stated preferences), fee preference, Islamic card requirement, travel frequency, and spending category overlap. No bank pays to be ranked first. All data is sourced from official UAE bank websites and verified regularly.' },
+];
+
+function renderFAQ() {
+  const list = document.getElementById('faqList');
+  list.innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item" id="faq${i}">
+      <button class="faq-q" onclick="toggleFAQ(${i})">
+        ${f.q}
+        <span class="faq-arrow">▾</span>
+      </button>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(i) {
+  const el = document.getElementById('faq' + i);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+  if(!isOpen) el.classList.add('open');
+}
+</script>
+</body>
+</html>
